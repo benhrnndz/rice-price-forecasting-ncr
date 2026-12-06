@@ -1,0 +1,134 @@
+"""Automated tests for Tab 5 calendar windows, zero-leakage rules, and processed schemas."""
+
+from __future__ import annotations
+
+import csv
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+from src.utils.leakage import (
+    EXOG_START,
+    EXPECTED_CANDIDATE_ORIGINS,
+    EXPECTED_EXOG_WEEKS,
+    EXPECTED_TARGET_WEEKS,
+    EXPECTED_TEST_ORIGINS,
+    EXPECTED_TRAIN_ORIGINS,
+    FIRST_ORIGIN,
+    INITIAL_TRAIN_END_ORIGIN,
+    LAST_ORIGIN,
+    RICE_START,
+    STUDY_END_MONDAY,
+    TEST_START_ORIGIN,
+    generate_monday_grid,
+    is_training_origin_allowed,
+    last_finalized_week,
+    snap_to_w_mon,
+    target_week_for_origin,
+    world_bank_available_month,
+)
+
+PROCESSED_DIR = Path(__file__).resolve().parents[1] / "data" / "processed"
+
+
+class TestTab5CalendarAndZeroLeakage(unittest.TestCase):
+    def test_monday_grid_counts(self) -> None:
+        target_weeks = generate_monday_grid(RICE_START, STUDY_END_MONDAY)
+        exog_weeks = generate_monday_grid(EXOG_START, STUDY_END_MONDAY)
+        candidate_origins = generate_monday_grid(FIRST_ORIGIN, LAST_ORIGIN)
+        initial_train_origins = generate_monday_grid(FIRST_ORIGIN, INITIAL_TRAIN_END_ORIGIN)
+        test_origins = generate_monday_grid(TEST_START_ORIGIN, LAST_ORIGIN)
+
+        self.assertEqual(len(target_weeks), EXPECTED_TARGET_WEEKS)
+        self.assertEqual(len(exog_weeks), EXPECTED_EXOG_WEEKS)
+        self.assertEqual(len(candidate_origins), EXPECTED_CANDIDATE_ORIGINS)
+        self.assertEqual(len(initial_train_origins), EXPECTED_TRAIN_ORIGINS)
+        self.assertEqual(len(test_origins), EXPECTED_TEST_ORIGINS)
+        self.assertEqual(len(initial_train_origins) + len(test_origins), EXPECTED_CANDIDATE_ORIGINS)
+
+    def test_target_weeks_and_last_finalized(self) -> None:
+        self.assertEqual(last_finalized_week(FIRST_ORIGIN), date(2023, 9, 11))
+        self.assertEqual(target_week_for_origin(TEST_START_ORIGIN), date(2025, 10, 6))
+        self.assertEqual(target_week_for_origin(LAST_ORIGIN), STUDY_END_MONDAY)
+
+    def test_snap_to_w_mon(self) -> None:
+        expected_monday = date(2024, 2, 19)
+        for offset in range(7):
+            self.assertEqual(snap_to_w_mon(expected_monday + timedelta(days=offset)), expected_monday)
+
+    def test_world_bank_available_month_release_lag(self) -> None:
+        # Days 1-7 of month M -> M-2; day 8+ -> M-1 (with year rollovers)
+        self.assertEqual(world_bank_available_month(date(2024, 1, 1)), (2023, 11))
+        self.assertEqual(world_bank_available_month(date(2024, 1, 8)), (2023, 12))
+        self.assertEqual(world_bank_available_month(date(2024, 2, 5)), (2023, 12))
+        self.assertEqual(world_bank_available_month(date(2024, 2, 12)), (2024, 1))
+        self.assertEqual(world_bank_available_month(date(2025, 9, 1)), (2025, 7))
+        self.assertEqual(world_bank_available_month(date(2025, 9, 15)), (2025, 8))
+
+    def test_overlapping_target_training_embargo(self) -> None:
+        eval_origin = date(2025, 9, 15)
+        # s = eval_origin - 4w -> target week is eval_origin - 1w (< eval_origin) -> allowed
+        self.assertTrue(is_training_origin_allowed(date(2025, 8, 18), eval_origin))
+        # s = eval_origin - 3w -> target week is eval_origin (not closed before eval_origin) -> blocked
+        self.assertFalse(is_training_origin_allowed(date(2025, 8, 25), eval_origin))
+        self.assertFalse(is_training_origin_allowed(eval_origin, eval_origin))
+
+
+class TestProcessedDatasetSchemas(unittest.TestCase):
+    @staticmethod
+    def _read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
+        with path.open(newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            return list(reader.fieldnames or []), list(reader)
+
+    @unittest.skipUnless((PROCESSED_DIR / "da_rice_weekly.csv").exists(), "da_rice_weekly.csv not yet generated")
+    def test_da_rice_schema(self) -> None:
+        cols, rows = self._read_csv(PROCESSED_DIR / "da_rice_weekly.csv")
+        for req in ("week_start_date", "local_rice_php_kg", "rice_daily_imputed_flag", "rice_ffill_flag"):
+            self.assertIn(req, cols)
+        self.assertEqual(len(rows), EXPECTED_TARGET_WEEKS)
+
+    @unittest.skipUnless((PROCESSED_DIR / "doe_diesel_weekly.csv").exists(), "doe_diesel_weekly.csv not yet generated")
+    def test_doe_diesel_schema(self) -> None:
+        cols, rows = self._read_csv(PROCESSED_DIR / "doe_diesel_weekly.csv")
+        for req in (
+            "week_start_date",
+            "ncr_regular_diesel_price",
+            "diesel_ffill_flag",
+            "diesel_city_median_flag",
+        ):
+            self.assertIn(req, cols)
+        self.assertEqual(len(rows), EXPECTED_EXOG_WEEKS)
+
+    @unittest.skipUnless(
+        (PROCESSED_DIR / "weekly_typhoon_features.csv").exists(),
+        "weekly_typhoon_features.csv not yet generated",
+    )
+    def test_weekly_typhoon_schema(self) -> None:
+        cols, rows = self._read_csv(PROCESSED_DIR / "weekly_typhoon_features.csv")
+        for req in ("week_start_date", "typhoon_luzon_ncr_flag", "typhoon_intensity_score", "active_cyclones"):
+            self.assertIn(req, cols)
+        self.assertEqual(len(rows), EXPECTED_EXOG_WEEKS)
+
+    @unittest.skipUnless((PROCESSED_DIR / "import_cost_weekly.csv").exists(), "import_cost_weekly.csv not yet generated")
+    def test_import_cost_schema(self) -> None:
+        cols, rows = self._read_csv(PROCESSED_DIR / "import_cost_weekly.csv")
+        for req in ("week_start_date", "usd_php_weekly", "vietnam_5pct_usd_mt", "import_cost_php_kg"):
+            self.assertIn(req, cols)
+        self.assertEqual(len(rows), EXPECTED_EXOG_WEEKS)
+        for row in rows:
+            self.assertNotEqual(row["import_cost_php_kg"].strip(), "")
+
+    @unittest.skipUnless(
+        (PROCESSED_DIR / "master_weekly_dataset.csv").exists(),
+        "master_weekly_dataset.csv not yet generated",
+    )
+    def test_master_dataset_schema(self) -> None:
+        cols, rows = self._read_csv(PROCESSED_DIR / "master_weekly_dataset.csv")
+        for req in ("origin_date", "target_week_date", "delta_y_target", "is_target_imputed"):
+            self.assertIn(req, cols)
+        self.assertEqual(len(rows), EXPECTED_CANDIDATE_ORIGINS)
+
+
+if __name__ == "__main__":
+    unittest.main()

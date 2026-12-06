@@ -1,0 +1,26 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Temporary / Office lock files
+*.tmp
+~$*.docx
+
+# Course prompt PDF (keep local, do not publish)
+FINAL-REQUIREMENTS-Data-Science.pdf
+
+# Raw downloaded data (PDFs, XLS, uncleaned scrapes)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
