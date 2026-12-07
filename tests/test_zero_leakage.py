@@ -84,9 +84,37 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
     @unittest.skipUnless((PROCESSED_DIR / "da_rice_weekly.csv").exists(), "da_rice_weekly.csv not yet generated")
     def test_da_rice_schema(self) -> None:
         cols, rows = self._read_csv(PROCESSED_DIR / "da_rice_weekly.csv")
-        for req in ("week_start_date", "local_rice_php_kg", "rice_daily_imputed_flag", "rice_ffill_flag"):
+        for req in ("week_start_date", "local_rice_php_kg", "rice_daily_imputed_flag", "rice_ffill_flag", "source_file"):
             self.assertIn(req, cols)
         self.assertEqual(len(rows), EXPECTED_TARGET_WEEKS)
+
+        expected_dates = [d.isoformat() for d in generate_monday_grid(RICE_START, STUDY_END_MONDAY)]
+        actual_dates = [r["week_start_date"] for r in rows]
+        self.assertEqual(actual_dates, expected_dates)
+
+        by_date = {r["week_start_date"]: r for r in rows}
+        daily_flagged = []
+        ffill_flagged = []
+        for r in rows:
+            price = float(r["local_rice_php_kg"])
+            self.assertGreaterEqual(price, 30.0)
+            self.assertLessEqual(price, 80.0)
+            d_flag = int(r["rice_daily_imputed_flag"])
+            f_flag = int(r["rice_ffill_flag"])
+            self.assertIn(d_flag, (0, 1))
+            self.assertIn(f_flag, (0, 1))
+            self.assertFalse(d_flag == 1 and f_flag == 1)
+            if d_flag == 1:
+                daily_flagged.append(r["week_start_date"])
+            if f_flag == 1:
+                ffill_flagged.append(r["week_start_date"])
+
+        # Exact 3 imputed weeks per Tab 5 audit (excluded when scoring)
+        self.assertEqual(daily_flagged, ["2026-11-02"])
+        self.assertEqual(ffill_flagged, ["2024-05-27", "2024-06-03"])
+        # Confirm strict forward-fill (never linear interpolation)
+        self.assertEqual(by_date["2024-05-27"]["local_rice_php_kg"], by_date["2024-05-20"]["local_rice_php_kg"])
+        self.assertEqual(by_date["2024-06-03"]["local_rice_php_kg"], by_date["2024-05-20"]["local_rice_php_kg"])
 
     @unittest.skipUnless((PROCESSED_DIR / "doe_diesel_weekly.csv").exists(), "doe_diesel_weekly.csv not yet generated")
     def test_doe_diesel_schema(self) -> None:
