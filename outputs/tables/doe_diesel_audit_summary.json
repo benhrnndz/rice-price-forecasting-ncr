@@ -1,0 +1,329 @@
+{
+  "total_weeks": 175,
+  "available_doe_pdfs": 173,
+  "digital_pdfs": 173,
+  "image_pdfs": 0,
+  "direct_ncr_common_price_weeks": 168,
+  "city_median_imputed_weeks": [
+    "2024-03-04",
+    "2024-03-11",
+    "2024-03-18",
+    "2024-03-25",
+    "2024-04-01"
+  ],
+  "ffill_imputed_weeks": [
+    "2025-05-26",
+    "2025-06-02"
+  ],
+  "cms_recovered_weeks": {
+    "2024-02-05": "https://prod-cms.doe.gov.ph/documents/d/oimb/petro_ncr_2024-feb-08-pdf",
+    "2024-02-19": "https://prod-cms.doe.gov.ph/documents/d/oimb/petro_ncr_2024-feb-20-pdf"
+  },
+  "city_median_comparability": {
+    "overlapping_weeks": 168,
+    "pearson_r": 0.9947,
+    "pearson_p_value": 3.277702920290124e-166,
+    "mae_php_l": 1.333,
+    "mean_bias_median_minus_common_php_l": 0.187
+  },
+  "year_summary": {
+    "2023": {
+      "weeks": 23,
+      "min": 53.0,
+      "max": 69.75,
+      "mean": 63.57
+    },
+    "2024": {
+      "weeks": 53,
+      "min": 49.3,
+      "max": 62.05,
+      "mean": 57.43
+    },
+    "2025": {
+      "weeks": 52,
+      "min": 49.75,
+      "max": 62.0,
+      "mean": 55.03
+    },
+    "2026": {
+      "weeks": 47,
+      "min": 51.1,
+      "max": 153.7,
+      "mean": 84.91
+    }
+  },
+  "large_jumps_gt_4php": [
+    {
+      "week_start_date": "2023-07-31",
+      "prev_price": 53.0,
+      "price": 60.95,
+      "delta": 7.95,
+      "doe_report_window": "Aug 1-3, 2023",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2023-08-07",
+      "prev_price": 60.95,
+      "price": 65.1,
+      "delta": 4.15,
+      "doe_report_window": "Aug 8-14, 2023",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2023-09-18",
+      "prev_price": 64.75,
+      "price": 69.75,
+      "delta": 5.0,
+      "doe_report_window": "Sept 19-25, 2023",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2024-08-12",
+      "prev_price": 59.75,
+      "price": 54.5,
+      "delta": -5.25,
+      "doe_report_window": "August 13-19, 2024",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2024-09-16",
+      "prev_price": 53.5,
+      "price": 49.3,
+      "delta": -4.2,
+      "doe_report_window": "September 17-23, 2024",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2024-09-23",
+      "prev_price": 49.3,
+      "price": 54.7,
+      "delta": 5.4,
+      "doe_report_window": "September 24-30, 2024",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2024-09-30",
+      "prev_price": 54.7,
+      "price": 50.35,
+      "delta": -4.35,
+      "doe_report_window": "October 1-7, 2024",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2025-02-10",
+      "prev_price": 61.4,
+      "price": 56.7,
+      "delta": -4.7,
+      "doe_report_window": "February 11-17, 2025",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2025-04-14",
+      "prev_price": 54.3,
+      "price": 50.2,
+      "delta": -4.1,
+      "doe_report_window": "April 15-21, 2025",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2025-05-19",
+      "prev_price": 49.75,
+      "price": 54.15,
+      "delta": 4.4,
+      "doe_report_window": "May 20-26, 2025",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2025-06-23",
+      "prev_price": 53.25,
+      "price": 58.3,
+      "delta": 5.05,
+      "doe_report_window": "June 24-30, 2025",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2025-06-30",
+      "prev_price": 58.3,
+      "price": 53.3,
+      "delta": -5.0,
+      "doe_report_window": "July 1-7, 2025",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2025-11-03",
+      "prev_price": 54.05,
+      "price": 62.0,
+      "delta": 7.95,
+      "doe_report_window": "November 4-10, 2025",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2025-12-01",
+      "prev_price": 60.65,
+      "price": 54.6,
+      "delta": -6.05,
+      "doe_report_window": "December 2-8, 2025",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-02-23",
+      "prev_price": 55.0,
+      "price": 60.79,
+      "delta": 5.79,
+      "doe_report_window": "February 24 - March 2, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-03-09",
+      "prev_price": 60.5,
+      "price": 82.0,
+      "delta": 21.5,
+      "doe_report_window": "March 10-16, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-03-16",
+      "prev_price": 82.0,
+      "price": 102.6,
+      "delta": 20.6,
+      "doe_report_window": "March 17-23, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-03-23",
+      "prev_price": 102.6,
+      "price": 119.2,
+      "delta": 16.6,
+      "doe_report_window": "March 24-30, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-03-30",
+      "prev_price": 119.2,
+      "price": 128.8,
+      "delta": 9.6,
+      "doe_report_window": "March 31 - April 6, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-04-06",
+      "prev_price": 128.8,
+      "price": 153.7,
+      "delta": 24.9,
+      "doe_report_window": "April 7-13, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-04-13",
+      "prev_price": 153.7,
+      "price": 123.4,
+      "delta": -30.3,
+      "doe_report_window": "April 14-20, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-04-20",
+      "prev_price": 123.4,
+      "price": 99.9,
+      "delta": -23.5,
+      "doe_report_window": "April 21-27, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-04-27",
+      "prev_price": 99.9,
+      "price": 86.9,
+      "delta": -13.0,
+      "doe_report_window": "April 28 - May 4, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-05-11",
+      "prev_price": 89.5,
+      "price": 79.9,
+      "delta": -9.6,
+      "doe_report_window": "May 12-18, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-06-01",
+      "prev_price": 82.7,
+      "price": 76.2,
+      "delta": -6.5,
+      "doe_report_window": "June 2-8, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-06-08",
+      "prev_price": 76.2,
+      "price": 81.9,
+      "delta": 5.7,
+      "doe_report_window": "June 9-15, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-06-22",
+      "prev_price": 78.2,
+      "price": 69.1,
+      "delta": -9.1,
+      "doe_report_window": "June 23-29, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-07-13",
+      "prev_price": 72.8,
+      "price": 77.9,
+      "delta": 5.1,
+      "doe_report_window": "July 14-20, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-07-20",
+      "prev_price": 77.9,
+      "price": 88.4,
+      "delta": 10.5,
+      "doe_report_window": "July 21-27, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-08-17",
+      "prev_price": 85.5,
+      "price": 90.3,
+      "delta": 4.8,
+      "doe_report_window": "August 18-24, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-09-07",
+      "prev_price": 85.6,
+      "price": 90.1,
+      "delta": 4.5,
+      "doe_report_window": "September 8-14, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-09-14",
+      "prev_price": 90.1,
+      "price": 94.5,
+      "delta": 4.4,
+      "doe_report_window": "September 15-21, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-09-21",
+      "prev_price": 94.5,
+      "price": 103.3,
+      "delta": 8.8,
+      "doe_report_window": "September 22-28, 2026",
+      "city_median_flag": 0
+    },
+    {
+      "week_start_date": "2026-09-28",
+      "prev_price": 103.3,
+      "price": 95.7,
+      "delta": -7.6,
+      "doe_report_window": "September 29 - October 5, 2026",
+      "city_median_flag": 0
+    }
+  ]
+}
