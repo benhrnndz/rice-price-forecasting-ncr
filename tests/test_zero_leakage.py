@@ -121,12 +121,51 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
         cols, rows = self._read_csv(PROCESSED_DIR / "doe_diesel_weekly.csv")
         for req in (
             "week_start_date",
+            "doe_report_window",
             "ncr_regular_diesel_price",
             "diesel_ffill_flag",
             "diesel_city_median_flag",
         ):
             self.assertIn(req, cols)
         self.assertEqual(len(rows), EXPECTED_EXOG_WEEKS)
+
+        expected_dates = [d.isoformat() for d in generate_monday_grid(EXOG_START, STUDY_END_MONDAY)]
+        actual_dates = [r["week_start_date"] for r in rows]
+        self.assertEqual(actual_dates, expected_dates)
+
+        by_date = {r["week_start_date"]: r for r in rows}
+        ffill_flagged = []
+        median_flagged = []
+        for r in rows:
+            price = float(r["ncr_regular_diesel_price"])
+            self.assertGreaterEqual(price, 35.0)
+            self.assertLessEqual(price, 250.0)
+            self.assertTrue(r["doe_report_window"].strip())
+            f_flag = int(r["diesel_ffill_flag"])
+            m_flag = int(r["diesel_city_median_flag"])
+            self.assertIn(f_flag, (0, 1))
+            self.assertIn(m_flag, (0, 1))
+            self.assertFalse(f_flag == 1 and m_flag == 1)
+            if f_flag == 1:
+                ffill_flagged.append(r["week_start_date"])
+            if m_flag == 1:
+                median_flagged.append(r["week_start_date"])
+
+        # Exact 2 forward-filled absent weeks and 5 March-April 2024 city-median weeks
+        self.assertEqual(ffill_flagged, ["2025-05-26", "2025-06-02"])
+        self.assertEqual(
+            median_flagged,
+            ["2024-03-04", "2024-03-11", "2024-03-18", "2024-03-25", "2024-04-01"],
+        )
+        # Confirm strict forward-fill (zero future leakage)
+        self.assertEqual(
+            by_date["2025-05-26"]["ncr_regular_diesel_price"],
+            by_date["2025-05-19"]["ncr_regular_diesel_price"],
+        )
+        self.assertEqual(
+            by_date["2025-06-02"]["ncr_regular_diesel_price"],
+            by_date["2025-05-19"]["ncr_regular_diesel_price"],
+        )
 
     @unittest.skipUnless(
         (PROCESSED_DIR / "weekly_typhoon_features.csv").exists(),
