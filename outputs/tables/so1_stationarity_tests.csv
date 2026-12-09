@@ -1,0 +1,7 @@
+series,specification,n_obs,adf_stat,adf_pvalue,adf_lags_used,adf_crit_5pct,kpss_stat,kpss_pvalue,kpss_lags_used,kpss_crit_5pct,verdict_alpha_05
+price_level_php_kg,constant,171,-1.6491,0.457489,8,-2.8796,0.5707,0.0257,8,0.463,Non-Stationary
+price_level_php_kg,constant_and_trend,171,-1.737,0.734323,8,-3.4379,0.2813,0.01,8,0.146,Non-Stationary
+delta_1w_php_kg,constant,170,-4.5677,0.000148,4,-2.8792,0.15,0.1,5,0.463,Stationary
+delta_1w_php_kg,constant_and_trend,170,-3.6261,0.027711,7,-3.4379,0.0735,0.1,5,0.146,Trend-Stationary
+delta_4w_target_php_kg,constant,164,-2.5582,0.101941,12,-2.8809,0.2005,0.1,8,0.463,Inconclusive / Weak Persistence (neither rejects at 5%)
+delta_4w_target_php_kg,constant_and_trend,164,-2.6316,0.265554,12,-3.44,0.2081,0.013,8,0.146,Non-Stationary
