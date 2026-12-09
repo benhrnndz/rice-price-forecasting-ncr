@@ -1,0 +1,35 @@
+week_start_date,audit_type,series,value,z_score,iqr_outlier,z_gt_3_outlier,notes
+2023-08-28,outlier,delta_1w_php_kg,0.83,1.592,True,False,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-09-04,outlier,delta_1w_php_kg,-3.58,-6.735,True,True,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-09-11,outlier,delta_1w_php_kg,-3.54,-6.659,True,True,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-10-30,outlier,delta_1w_php_kg,1.01,1.932,True,False,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-11-20,outlier,delta_1w_php_kg,1.01,1.932,True,False,High-volatility market transition
+2023-11-27,outlier,delta_1w_php_kg,1.04,1.989,True,False,High-volatility market transition
+2024-01-08,outlier,delta_1w_php_kg,1.06,2.027,True,False,High-volatility market transition
+2024-11-11,outlier,delta_1w_php_kg,-1.47,-2.751,True,False,High-volatility market transition
+2024-12-02,outlier,delta_1w_php_kg,-1.19,-2.222,True,False,High-volatility market transition
+2025-11-17,outlier,delta_1w_php_kg,0.71,1.366,True,False,High-volatility market transition
+2026-03-16,outlier,delta_1w_php_kg,1.1,2.102,True,False,High-volatility market transition
+2026-03-23,outlier,delta_1w_php_kg,1.45,2.763,True,False,High-volatility market transition
+2026-03-30,outlier,delta_1w_php_kg,0.81,1.555,True,False,High-volatility market transition
+2023-08-28,outlier,delta_4w_target_php_kg,-6.06,-4.769,True,True,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-09-04,outlier,delta_4w_target_php_kg,-6.91,-5.438,True,True,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-09-11,outlier,delta_4w_target_php_kg,-3.37,-2.65,True,False,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-10-09,outlier,delta_4w_target_php_kg,1.91,1.51,True,False,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-10-16,outlier,delta_4w_target_php_kg,2.3,1.817,True,False,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-10-23,outlier,delta_4w_target_php_kg,2.79,2.203,True,False,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-10-30,outlier,delta_4w_target_php_kg,3.19,2.518,True,False,EO 39 price-ceiling window (Sept-Oct 2023)
+2023-11-06,outlier,delta_4w_target_php_kg,3.22,2.542,True,False,High-volatility market transition
+2023-11-13,outlier,delta_4w_target_php_kg,3.08,2.432,True,False,High-volatility market transition
+2023-11-20,outlier,delta_4w_target_php_kg,2.15,1.699,True,False,High-volatility market transition
+2023-12-25,outlier,delta_4w_target_php_kg,1.98,1.565,True,False,High-volatility market transition
+2024-10-21,outlier,delta_4w_target_php_kg,-1.99,-1.562,True,False,High-volatility market transition
+2024-10-28,outlier,delta_4w_target_php_kg,-2.04,-1.602,True,False,High-volatility market transition
+2024-11-11,outlier,delta_4w_target_php_kg,-2.35,-1.846,True,False,High-volatility market transition
+2026-03-02,outlier,delta_4w_target_php_kg,2.89,2.282,True,False,High-volatility market transition
+2026-03-09,outlier,delta_4w_target_php_kg,3.32,2.621,True,False,High-volatility market transition
+2026-03-16,outlier,delta_4w_target_php_kg,3.45,2.723,True,False,High-volatility market transition
+2026-03-23,outlier,delta_4w_target_php_kg,2.51,1.983,True,False,High-volatility market transition
+2024-05-27,imputed_week,price_level_php_kg,51.42,,False,False,Strict forward-fill from 2024-05-20 (no Daily Index in 2024)
+2024-06-03,imputed_week,price_level_php_kg,51.42,,False,False,Strict forward-fill from 2024-05-20 (no Daily Index in 2024)
+2026-11-02,imputed_week,price_level_php_kg,48.89,,False,False,"2026 Daily Price Index imputation (7/7 days, overlap MAE=0.007)"
