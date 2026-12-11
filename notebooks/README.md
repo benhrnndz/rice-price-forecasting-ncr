@@ -1,8 +1,8 @@
-# Submission Notebooks
+# Submission Notebooks (End-to-End Verified)
 
-Keep heavy reusable logic inside `src/` and use these numbered notebooks as clean, reproducible wrappers for submission:
+All heavy reusable logic lives in `src/`, while these four numbered notebooks serve as clean, executed, reproducible wrappers for final submission. All **27 code cells across Notebooks `01`–`04`** were verified end-to-end with **0 errors** under `Python 3.13.16` (`requirements-lock.txt`):
 
-1. `01_data_prep_and_audit.ipynb` (Harold & Lester) — Data ingestion, imputation flags, PSA cross-check, and master dataset zero-leakage checks.
-2. `02_eda_so1.ipynb` (Harold) — SO1/RQ1 historical trend, seasonal decomposition, ADF/KPSS stationarity tests, and ACF/PACF diagnostics.
-3. `03_modeling_and_ablation.ipynb` (Lester) — Expanding-window walk-forward with embargo, naive baselines, 5-variant ablation (`ARIMAX+Fourier`, `RF`, `GB`), HLN-DM tests, and fold/seed spread.
-4. `04_shap_error_and_sensitivity.ipynb` (Lester & Harold) — CCF, ARIMAX coefficients, out-of-sample SHAP, typhoon subgroup MAE, hyperparameter sensitivity, and post-EO 39 sensitivity check.
+1. **`01_data_prep_and_audit.ipynb`** (6 code cells, 0 errors — Harold & Lester): Audits all four Phase 1 CSVs (`da_rice_weekly.csv`, `doe_diesel_weekly.csv`, `weekly_typhoon_features.csv`, `import_cost_weekly.csv`), builds `data/processed/master_weekly_dataset.csv` (`164 × 31`, `0` NaNs across 18 features), and verifies exact 4-week embargo & Phase 2 baseline parity.
+2. **`02_eda_so1.ipynb`** (7 code cells, 0 errors — Harold): Reproduces SO1/RQ1 historical price behavior, robust STL decomposition ($F_T = 0.9459$, $F_S = 0.7793$), ADF/KPSS stationarity tests, ACF/PACF & Ljung–Box diagnostics, and 4 publication-grade 300 DPI figures.
+3. **`03_modeling_and_ablation.ipynb`** (5 code cells, 0 errors — Lester): Reproduces the 3-fold embargoed inner-CV tuning table (`180` configs), 60-origin expanding walk-forward evaluation (`n = 59` scored) across 2 naive baselines and 15 ablation models (`ARIMAX+Fourier`, `Random Forest`, `Gradient Boosting`), HLN-DM p-values, seed/fold/block spread, and SO2/SO3 300 DPI figures.
+4. **`04_shap_error_and_sensitivity.ipynb`** (9 code cells, 0 errors — Lester & Harold): Reproduces SO4 attribution (CCF lags 1–8, standardized ARIMAX exogenous coefficients, strictly out-of-sample TreeSHAP over 59 scored origins × 5 seeds, typhoon `n = 25` vs. non-typhoon `n = 34` subgroup MAE), hyperparameter sensitivity analysis, automated Phase 2–3 peer audit (`all_peer_audit_checks_passed = True`), post-EO 39 training sensitivity check, and policy-overlaid error/residual diagnostics.
