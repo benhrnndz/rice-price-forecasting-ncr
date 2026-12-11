@@ -1,0 +1,172 @@
+{
+  "n_candidate_origins": 164,
+  "first_origin": "2023-09-18",
+  "last_origin": "2026-11-02",
+  "n_train_initial": 104,
+  "n_train_initial_non_imputed": 102,
+  "n_test_60": 60,
+  "n_test_scored_non_imputed": 59,
+  "excluded_imputed_origins_all": [
+    {
+      "origin_date": "2024-05-06",
+      "target_week_date": "2024-05-27",
+      "split": "train_initial"
+    },
+    {
+      "origin_date": "2024-05-13",
+      "target_week_date": "2024-06-03",
+      "split": "train_initial"
+    },
+    {
+      "origin_date": "2026-10-12",
+      "target_week_date": "2026-11-02",
+      "split": "test_60"
+    }
+  ],
+  "feature_count_total": 18,
+  "feature_columns": [
+    "delta_y_lag1",
+    "delta_y_lag2",
+    "delta_y_lag3",
+    "delta_y_lag4",
+    "fourier_sin_1",
+    "fourier_cos_1",
+    "typhoon_score_lag1",
+    "typhoon_score_lag2",
+    "typhoon_score_lag3",
+    "typhoon_score_lag4",
+    "delta_diesel_lag1",
+    "delta_diesel_lag2",
+    "delta_diesel_lag3",
+    "delta_diesel_lag4",
+    "delta_import_cost_lag1",
+    "delta_import_cost_lag2",
+    "delta_import_cost_lag3",
+    "delta_import_cost_lag4"
+  ],
+  "missing_values_in_18_features": 0,
+  "delta_y_lag4_boundary_zero_origins": [
+    "2023-09-18"
+  ],
+  "typhoon_affected_lag1_4_counts": {
+    "all_164_origins": 63,
+    "train_initial_104": 38,
+    "test_60_all": 25,
+    "test_59_scored": 25
+  },
+  "walk_forward_embargo_check": {
+    "passed": true,
+    "min_non_imputed_train_rows": 99,
+    "max_non_imputed_train_rows": 158
+  },
+  "feature_summary_stats": {
+    "delta_y_lag1": {
+      "mean": 0.003,
+      "std": 0.4547,
+      "min": -3.54,
+      "max": 1.45
+    },
+    "delta_y_lag2": {
+      "mean": -0.0197,
+      "std": 0.5337,
+      "min": -3.58,
+      "max": 1.45
+    },
+    "delta_y_lag3": {
+      "mean": -0.0176,
+      "std": 0.5364,
+      "min": -3.58,
+      "max": 1.45
+    },
+    "delta_y_lag4": {
+      "mean": -0.0177,
+      "std": 0.5364,
+      "min": -3.58,
+      "max": 1.45
+    },
+    "fourier_sin_1": {
+      "mean": -0.0452,
+      "std": 0.7213,
+      "min": -0.9999,
+      "max": 1.0
+    },
+    "fourier_cos_1": {
+      "mean": 0.0099,
+      "std": 0.6955,
+      "min": -0.9999,
+      "max": 0.9998
+    },
+    "typhoon_score_lag1": {
+      "mean": 0.378,
+      "std": 0.8671,
+      "min": 0.0,
+      "max": 3.0
+    },
+    "typhoon_score_lag2": {
+      "mean": 0.3902,
+      "std": 0.8758,
+      "min": 0.0,
+      "max": 3.0
+    },
+    "typhoon_score_lag3": {
+      "mean": 0.4085,
+      "std": 0.8986,
+      "min": 0.0,
+      "max": 3.0
+    },
+    "typhoon_score_lag4": {
+      "mean": 0.4268,
+      "std": 0.9205,
+      "min": 0.0,
+      "max": 3.0
+    },
+    "delta_diesel_lag1": {
+      "mean": 0.1884,
+      "std": 5.5054,
+      "min": -30.3,
+      "max": 24.9
+    },
+    "delta_diesel_lag2": {
+      "mean": 0.1811,
+      "std": 5.5049,
+      "min": -30.3,
+      "max": 24.9
+    },
+    "delta_diesel_lag3": {
+      "mean": 0.1738,
+      "std": 5.5034,
+      "min": -30.3,
+      "max": 24.9
+    },
+    "delta_diesel_lag4": {
+      "mean": 0.1674,
+      "std": 5.5069,
+      "min": -30.3,
+      "max": 24.9
+    },
+    "delta_import_cost_lag1": {
+      "mean": -0.0112,
+      "std": 0.5624,
+      "min": -2.8787,
+      "max": 3.0617
+    },
+    "delta_import_cost_lag2": {
+      "mean": -0.0122,
+      "std": 0.5621,
+      "min": -2.8787,
+      "max": 3.0617
+    },
+    "delta_import_cost_lag3": {
+      "mean": -0.0129,
+      "std": 0.5619,
+      "min": -2.8787,
+      "max": 3.0617
+    },
+    "delta_import_cost_lag4": {
+      "mean": -0.0164,
+      "std": 0.5604,
+      "min": -2.8787,
+      "max": 3.0617
+    }
+  }
+}

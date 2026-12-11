@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -299,14 +300,200 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
             self.assertLess(abs(import_php_kg - (rice_usd_mt / 1000.0) * fx), 1e-3)
 
     @unittest.skipUnless(
-        (PROCESSED_DIR / "master_weekly_dataset.csv").exists(),
-        "master_weekly_dataset.csv not yet generated",
+        (PROCESSED_DIR / "master_weekly_dataset.csv").exists()
+        and (PROCESSED_DIR / "da_rice_weekly.csv").exists()
+        and (PROCESSED_DIR / "doe_diesel_weekly.csv").exists()
+        and (PROCESSED_DIR / "weekly_typhoon_features.csv").exists()
+        and (PROCESSED_DIR / "import_cost_weekly.csv").exists(),
+        "master_weekly_dataset.csv or Phase 1 processed datasets not yet generated",
     )
     def test_master_dataset_schema(self) -> None:
         cols, rows = self._read_csv(PROCESSED_DIR / "master_weekly_dataset.csv")
-        for req in ("origin_date", "target_week_date", "delta_y_target", "is_target_imputed"):
+        feature_cols = (
+            "delta_y_lag1",
+            "delta_y_lag2",
+            "delta_y_lag3",
+            "delta_y_lag4",
+            "fourier_sin_1",
+            "fourier_cos_1",
+            "typhoon_score_lag1",
+            "typhoon_score_lag2",
+            "typhoon_score_lag3",
+            "typhoon_score_lag4",
+            "delta_diesel_lag1",
+            "delta_diesel_lag2",
+            "delta_diesel_lag3",
+            "delta_diesel_lag4",
+            "delta_import_cost_lag1",
+            "delta_import_cost_lag2",
+            "delta_import_cost_lag3",
+            "delta_import_cost_lag4",
+        )
+        meta_cols = (
+            "origin_date",
+            "last_finalized_week",
+            "target_week_date",
+            "seasonal_lag_week",
+            "y_t_minus_1",
+            "y_target",
+            "y_t_minus_49",
+            "delta_y_target",
+            "is_target_imputed",
+            "seasonal_lag_imputed",
+            "split",
+            "typhoon_affected_lag1_4",
+            "delta_y_lag4_boundary_flag",
+        )
+        for req in meta_cols + feature_cols:
             self.assertIn(req, cols)
         self.assertEqual(len(rows), EXPECTED_CANDIDATE_ORIGINS)
+
+        expected_origins = [d.isoformat() for d in generate_monday_grid(FIRST_ORIGIN, LAST_ORIGIN)]
+        self.assertEqual([r["origin_date"] for r in rows], expected_origins)
+
+        # Load Phase 1 tables for independent lag & zero-leakage recomputation
+        _, rice_rows = self._read_csv(PROCESSED_DIR / "da_rice_weekly.csv")
+        rice_price = {date.fromisoformat(r["week_start_date"]): float(r["local_rice_php_kg"]) for r in rice_rows}
+        rice_imputed = {
+            date.fromisoformat(r["week_start_date"]): int(
+                int(r["rice_daily_imputed_flag"]) == 1 or int(r["rice_ffill_flag"]) == 1
+            )
+            for r in rice_rows
+        }
+
+        _, diesel_rows = self._read_csv(PROCESSED_DIR / "doe_diesel_weekly.csv")
+        diesel_price = {
+            date.fromisoformat(r["week_start_date"]): float(r["ncr_regular_diesel_price"]) for r in diesel_rows
+        }
+
+        _, typhoon_rows = self._read_csv(PROCESSED_DIR / "weekly_typhoon_features.csv")
+        typhoon_score = {
+            date.fromisoformat(r["week_start_date"]): int(r["typhoon_intensity_score"]) for r in typhoon_rows
+        }
+
+        _, import_rows = self._read_csv(PROCESSED_DIR / "import_cost_weekly.csv")
+        import_price = {
+            date.fromisoformat(r["week_start_date"]): float(r["import_cost_php_kg"]) for r in import_rows
+        }
+        import_wb_month = {
+            date.fromisoformat(r["week_start_date"]): tuple(int(p) for p in r["wb_reference_month"].split("-"))
+            for r in import_rows
+        }
+
+        train_count = 0
+        test_count = 0
+        test_scored_count = 0
+        typhoon_all = 0
+        typhoon_test_scored = 0
+        boundary_origins = []
+        imputed_test_origins = []
+
+        for r in rows:
+            orig = date.fromisoformat(r["origin_date"])
+            last_fin = last_finalized_week(orig)
+            target_wk = target_week_for_origin(orig)
+            self.assertEqual(r["last_finalized_week"], last_fin.isoformat())
+            self.assertEqual(r["target_week_date"], target_wk.isoformat())
+            self.assertLess(last_fin, orig)
+            self.assertGreater(target_wk, orig)
+
+            # Pink Sheet release-lag monotonicity at origin t
+            self.assertLessEqual(import_wb_month[last_fin], world_bank_available_month(orig))
+
+            # Verify zero missing/non-finite values in all 18 predictors
+            for fcol in feature_cols:
+                raw_val = r[fcol].strip()
+                self.assertNotEqual(raw_val, "", f"Empty feature {fcol} at {orig}")
+                self.assertTrue(math.isfinite(float(raw_val)), f"Non-finite feature {fcol} at {orig}")
+
+            # Verify split and imputation flags
+            expected_split = "train_initial" if orig <= INITIAL_TRAIN_END_ORIGIN else "test_60"
+            self.assertEqual(r["split"], expected_split)
+            imp_flag = int(r["is_target_imputed"])
+            self.assertEqual(imp_flag, rice_imputed[target_wk])
+            if expected_split == "train_initial":
+                train_count += 1
+            else:
+                test_count += 1
+                if imp_flag == 0:
+                    test_scored_count += 1
+                else:
+                    imputed_test_origins.append((r["origin_date"], r["target_week_date"]))
+
+            # Verify target level & 4-week price change
+            y_prev = rice_price[last_fin]
+            y_targ = rice_price[target_wk]
+            self.assertLess(abs(float(r["y_t_minus_1"]) - y_prev), 1e-6)
+            self.assertLess(abs(float(r["y_target"]) - y_targ), 1e-6)
+            self.assertLess(abs(float(r["delta_y_target"]) - (y_targ - y_prev)), 1e-5)
+
+            # Recompute Base rice lags strictly from weeks < orig
+            bflag = int(r["delta_y_lag4_boundary_flag"])
+            self.assertIn(bflag, (0, 1))
+            if bflag == 1:
+                boundary_origins.append(r["origin_date"])
+            for lag in (1, 2, 3, 4):
+                wk = orig - timedelta(weeks=lag)
+                prev_wk = orig - timedelta(weeks=lag + 1)
+                self.assertLess(wk, orig)
+                if orig == FIRST_ORIGIN and lag == 4:
+                    self.assertEqual(float(r["delta_y_lag4"]), 0.0)
+                    self.assertEqual(bflag, 1)
+                else:
+                    expected_dy = rice_price[wk] - rice_price[prev_wk]
+                    self.assertLess(abs(float(r[f"delta_y_lag{lag}"]) - expected_dy), 1e-5)
+
+            # Recompute deterministic yearly Fourier harmonics
+            iso_week = orig.isocalendar()[1]
+            angle = 2.0 * math.pi * iso_week / 52.18
+            self.assertLess(abs(float(r["fourier_sin_1"]) - math.sin(angle)), 1e-5)
+            self.assertLess(abs(float(r["fourier_cos_1"]) - math.cos(angle)), 1e-5)
+
+            # Recompute Typhoon, Diesel, and Import-Cost lags strictly from weeks < orig
+            ty_lags = []
+            for lag in (1, 2, 3, 4):
+                wk = orig - timedelta(weeks=lag)
+                prev_wk = orig - timedelta(weeks=lag + 1)
+                self.assertLess(wk, orig)
+
+                t_sc = typhoon_score[wk]
+                ty_lags.append(t_sc)
+                self.assertEqual(int(r[f"typhoon_score_lag{lag}"]), t_sc)
+
+                expected_dd = diesel_price[wk] - diesel_price[prev_wk]
+                self.assertLess(abs(float(r[f"delta_diesel_lag{lag}"]) - expected_dd), 1e-5)
+
+                expected_di = import_price[wk] - import_price[prev_wk]
+                self.assertLess(abs(float(r[f"delta_import_cost_lag{lag}"]) - expected_di), 1e-5)
+
+            ty_aff = int(r["typhoon_affected_lag1_4"])
+            self.assertEqual(ty_aff, int(max(ty_lags) > 0))
+            typhoon_all += ty_aff
+            if expected_split == "test_60" and imp_flag == 0:
+                typhoon_test_scored += ty_aff
+
+        self.assertEqual(train_count, EXPECTED_TRAIN_ORIGINS)
+        self.assertEqual(test_count, EXPECTED_TEST_ORIGINS)
+        self.assertEqual(test_scored_count, 59)
+        self.assertEqual(boundary_origins, [FIRST_ORIGIN.isoformat()])
+        self.assertEqual(imputed_test_origins, [("2026-10-12", "2026-11-02")])
+        self.assertEqual(typhoon_all, 63)
+        self.assertEqual(typhoon_test_scored, 25)
+
+        # Verify expanding walk-forward 4-week embargo over all 60 test origins
+        wf_sizes = []
+        for eval_dt in generate_monday_grid(TEST_START_ORIGIN, LAST_ORIGIN):
+            allowed_train = [
+                r
+                for r in rows
+                if is_training_origin_allowed(date.fromisoformat(r["origin_date"]), eval_dt)
+                and int(r["is_target_imputed"]) == 0
+            ]
+            for tr in allowed_train:
+                self.assertLess(date.fromisoformat(tr["target_week_date"]), eval_dt)
+            wf_sizes.append(len(allowed_train))
+        self.assertEqual(min(wf_sizes), 99)
+        self.assertEqual(max(wf_sizes), 158)
 
     @unittest.skipUnless(
         (TABLES_DIR / "phase2_naive_predictions.csv").exists()
