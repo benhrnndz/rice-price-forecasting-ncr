@@ -108,14 +108,14 @@ Develop and evaluate a direct 4-week-ahead forecasting framework for retail loca
 
 ## 6. Mandatory Course Rubric Compliance Checklist
 
-- [ ] **Research Paper (PDF):** Official **ACM Conference Paper Template** (Review Submission Word format), **$\le 15$ pages total** (including abstract, figures, tables, references).
+- [ ] **Research Paper (PDF):** Official **ACM Conference Paper Template** (Review Submission Word format), **$\le 15$ pages total** (including abstract, figures, tables, references) *(pending Issue `#13`/`#14` final Word→PDF export; Ch. 1–2 and Sec. III/SO1 EDA drafted in `paper/`)*.
 - [ ] **Front Matter:** Abstract written last (**150–200 words** covering problem, data, models, best numeric result, takeaway), **ACM CCS Concepts**, **4–6 Keywords**.
-- [ ] **Exact 6-Section Outline:**
+- [ ] **Exact 6-Section Outline:** *(Ch. 1–2 drafted in `paper/acm_rice_price_forecasting_ch1_ch2.md`; Sec. III & IV.1 drafted in `paper/sec3_methodology_and_so1_eda.md`)*
   - `I. Introduction (Business Understanding)`
   - `II. Review of Related Literature` (**$\ge 15$ peer-reviewed scholarly studies, 2022–2026**, grouped by **theme** not author)
   - `III. Methodology` (CRISP-DM pipeline figure, Data Understanding, Data Prep, Modeling + **hyperparameter tuning table**, Tools/versions/seeds + why Python vs. R/WEKA/KNIME/AutoML, Evaluation Design, Ethical Considerations + **AI tool disclosure**)
   - `IV. Results and Discussion` (Open each subsection with 1-sentence finding; baseline vs. models with **spread over folds/seeds**; **error/residual analysis**; **hyperparameter sensitivity + post-EO 39 sensitivity**; literature comparison; business success criteria check; plain limitations)
   - `V. Conclusion and Recommendations` (1-sentence answer per objective; **deployment & monitoring plan** with retraining/drift checks/owners; 2–3 future research directions; **no new results and no new sources**)
   - `VI. References` (Strict **APA 7th Edition**, cite only what was read and used)
-- [ ] **Presentation Slides:** **16–20 slides** (PPTX or PDF) highlighting core study points.
-- [ ] **Reproducibility Package:** Public GitHub repo with notebooks, scripts, `requirements.txt` / locked versions, and dataset links.
+- [ ] **Presentation Slides:** **16–20 slides** (PPTX or PDF) highlighting core study points *(pending Issue `#15`)*.
+- [x] **Reproducibility Package:** Public GitHub repo (`benhrnndz/rice-price-forecasting-ncr`) with 4 verified end-to-end submission notebooks (`notebooks/01`–`04`, 27 code cells, 0 errors), modular `src/` pipeline scripts, pinned `requirements-lock.txt` (`Python 3.13.16`, seeds `42, 102, 202, 302, 402`), official public dataset links in `README.md` & `data/raw/README.md`, and `15/15` passing pure-stdlib CI zero-leakage unit tests.
