@@ -1,0 +1,73 @@
+model_family,variant,config_idx,config_label,fold1_mae,fold2_mae,fold3_mae,cv_mae_mean,cv_mae_std,cv_rmse_mean,is_selected
+arimax_fourier,Base,0,"(0,0,0)",0.418528,0.265731,0.258254,0.314171,0.090453,0.412046,False
+arimax_fourier,Base,1,"(0,0,1)",0.404594,0.177064,0.258378,0.280012,0.115297,0.369736,True
+arimax_fourier,Base,2,"(1,0,0)",0.556392,0.356093,0.614846,0.509111,0.135702,0.551884,False
+arimax_fourier,Base,3,"(1,0,1)",0.696443,0.200644,0.411204,0.436097,0.248835,0.489053,False
+arimax_fourier,Base,4,"(2,0,0)",0.625061,0.136569,0.24539,0.335673,0.256455,0.38908,False
+arimax_fourier,Base,5,"(2,0,1)",0.767623,0.264585,0.368027,0.466745,0.265652,0.506145,False
+arimax_fourier,Base,6,"(3,0,0)",0.570802,0.161835,0.209403,0.314014,0.223654,0.382196,False
+arimax_fourier,Base,7,"(3,0,1)",0.675512,0.133632,0.201698,0.336948,0.295174,0.390885,False
+arimax_fourier,Base,8,"(0,1,0)",1.519484,0.583761,0.517878,0.873708,0.560228,0.905704,False
+arimax_fourier,Base,9,"(0,1,1)",1.68686,0.201883,0.379911,0.756218,0.81086,0.791609,False
+arimax_fourier,Base,10,"(1,1,0)",1.785994,0.248076,0.579546,0.871205,0.80938,0.898438,False
+arimax_fourier,Base,11,"(1,1,1)",1.371139,0.196245,0.687754,0.751712,0.590053,0.807528,False
+arimax_fourier,Base+AllShocks,0,"(0,0,0)",0.624803,0.384976,0.59866,0.536146,0.131568,0.654945,False
+arimax_fourier,Base+AllShocks,1,"(0,0,1)",0.442746,0.37636,0.614037,0.477715,0.122636,0.579242,False
+arimax_fourier,Base+AllShocks,2,"(1,0,0)",0.537761,0.220692,0.576017,0.444823,0.195044,0.51682,False
+arimax_fourier,Base+AllShocks,3,"(1,0,1)",0.649381,0.277006,0.49837,0.474919,0.187292,0.573552,False
+arimax_fourier,Base+AllShocks,4,"(2,0,0)",0.59951,0.399697,0.368489,0.455899,0.125346,0.555129,False
+arimax_fourier,Base+AllShocks,5,"(2,0,1)",1.095157,0.46242,0.420586,0.659388,0.377966,0.735233,False
+arimax_fourier,Base+AllShocks,6,"(3,0,0)",0.927481,0.374509,0.336051,0.546013,0.330919,0.661308,False
+arimax_fourier,Base+AllShocks,7,"(3,0,1)",0.558909,0.34753,0.350956,0.419132,0.121063,0.484203,True
+arimax_fourier,Base+AllShocks,8,"(0,1,0)",1.584528,0.418013,0.468495,0.823679,0.659398,0.916362,False
+arimax_fourier,Base+AllShocks,9,"(0,1,1)",1.795441,0.570691,0.608824,0.991652,0.696363,1.042673,False
+arimax_fourier,Base+AllShocks,10,"(1,1,0)",1.305476,0.474263,0.941372,0.907037,0.416669,0.960152,False
+arimax_fourier,Base+AllShocks,11,"(1,1,1)",1.24723,0.488412,0.973778,0.90314,0.384309,0.978092,False
+random_forest,Base,0,"d=3, leaf=2, mf=sqrt",0.412469,0.19401,0.220143,0.275541,0.119301,0.363034,True
+random_forest,Base,1,"d=3, leaf=2, mf=0.7",0.451042,0.196957,0.225729,0.291243,0.139136,0.369666,False
+random_forest,Base,2,"d=3, leaf=5, mf=sqrt",0.412573,0.196201,0.223211,0.277329,0.117901,0.371048,False
+random_forest,Base,3,"d=3, leaf=5, mf=0.7",0.44998,0.199858,0.229995,0.293278,0.136542,0.374628,False
+random_forest,Base,4,"d=5, leaf=2, mf=sqrt",0.431772,0.207862,0.221032,0.286888,0.125645,0.37188,False
+random_forest,Base,5,"d=5, leaf=2, mf=0.7",0.465374,0.217014,0.214354,0.298914,0.144165,0.369651,False
+random_forest,Base,6,"d=5, leaf=5, mf=sqrt",0.420825,0.199893,0.228778,0.283165,0.120089,0.3769,False
+random_forest,Base,7,"d=5, leaf=5, mf=0.7",0.450068,0.218558,0.238169,0.302265,0.128376,0.384233,False
+random_forest,Base,8,"d=None, leaf=2, mf=sqrt",0.437634,0.23537,0.203636,0.292213,0.126934,0.373318,False
+random_forest,Base,9,"d=None, leaf=2, mf=0.7",0.455911,0.254625,0.195737,0.302091,0.136427,0.371533,False
+random_forest,Base,10,"d=None, leaf=5, mf=sqrt",0.420671,0.201933,0.227633,0.283412,0.119562,0.376835,False
+random_forest,Base,11,"d=None, leaf=5, mf=0.7",0.449864,0.222628,0.236136,0.302876,0.127474,0.384979,False
+random_forest,Base+AllShocks,0,"d=3, leaf=2, mf=sqrt",0.451615,0.357594,0.237799,0.349003,0.107166,0.455629,False
+random_forest,Base+AllShocks,1,"d=3, leaf=2, mf=0.7",0.45103,0.311739,0.222457,0.328408,0.115195,0.423695,False
+random_forest,Base+AllShocks,2,"d=3, leaf=5, mf=sqrt",0.504181,0.382941,0.247757,0.378293,0.128275,0.492201,False
+random_forest,Base+AllShocks,3,"d=3, leaf=5, mf=0.7",0.470555,0.349617,0.222681,0.347618,0.123949,0.462211,False
+random_forest,Base+AllShocks,4,"d=5, leaf=2, mf=sqrt",0.458169,0.32206,0.2351,0.338443,0.112433,0.446753,False
+random_forest,Base+AllShocks,5,"d=5, leaf=2, mf=0.7",0.456927,0.30611,0.224493,0.329177,0.117921,0.420567,False
+random_forest,Base+AllShocks,6,"d=5, leaf=5, mf=sqrt",0.503593,0.34992,0.237038,0.363517,0.133797,0.485188,False
+random_forest,Base+AllShocks,7,"d=5, leaf=5, mf=0.7",0.470364,0.333682,0.208418,0.337488,0.131015,0.457664,False
+random_forest,Base+AllShocks,8,"d=None, leaf=2, mf=sqrt",0.456589,0.314774,0.220463,0.330609,0.118857,0.438432,False
+random_forest,Base+AllShocks,9,"d=None, leaf=2, mf=0.7",0.450248,0.30655,0.205368,0.320722,0.123054,0.408918,True
+random_forest,Base+AllShocks,10,"d=None, leaf=5, mf=sqrt",0.5036,0.349763,0.237894,0.363752,0.133404,0.485535,False
+random_forest,Base+AllShocks,11,"d=None, leaf=5, mf=0.7",0.470125,0.334346,0.207383,0.337285,0.131395,0.458267,False
+gradient_boosting,Base,0,"n=50, lr=0.03, d=2",0.450952,0.216751,0.229126,0.298943,0.131789,0.379289,True
+gradient_boosting,Base,1,"n=50, lr=0.03, d=3",0.533923,0.282353,0.234239,0.350172,0.160942,0.417949,False
+gradient_boosting,Base,2,"n=50, lr=0.03, d=4",0.533319,0.319685,0.247255,0.366753,0.148727,0.432178,False
+gradient_boosting,Base,3,"n=50, lr=0.1, d=2",0.565997,0.196438,0.286687,0.349707,0.192671,0.420416,False
+gradient_boosting,Base,4,"n=50, lr=0.1, d=3",0.625423,0.273552,0.250308,0.383094,0.210184,0.453278,False
+gradient_boosting,Base,5,"n=50, lr=0.1, d=4",0.592012,0.313909,0.32743,0.411117,0.156805,0.486787,False
+gradient_boosting,Base,6,"n=100, lr=0.03, d=2",0.496375,0.172929,0.258812,0.309372,0.167546,0.378898,False
+gradient_boosting,Base,7,"n=100, lr=0.03, d=3",0.570564,0.245508,0.250109,0.355394,0.186357,0.42359,False
+gradient_boosting,Base,8,"n=100, lr=0.03, d=4",0.569105,0.29165,0.276514,0.379089,0.164732,0.448345,False
+gradient_boosting,Base,9,"n=100, lr=0.1, d=2",0.611777,0.207507,0.331016,0.383434,0.20717,0.46924,False
+gradient_boosting,Base,10,"n=100, lr=0.1, d=3",0.641536,0.287576,0.300654,0.409922,0.20069,0.485332,False
+gradient_boosting,Base,11,"n=100, lr=0.1, d=4",0.602054,0.315116,0.369196,0.428789,0.152469,0.511849,False
+gradient_boosting,Base+AllShocks,0,"n=50, lr=0.03, d=2",0.501087,0.436211,0.272706,0.403334,0.117687,0.517632,False
+gradient_boosting,Base+AllShocks,1,"n=50, lr=0.03, d=3",0.468195,0.396945,0.269665,0.378268,0.100574,0.49685,False
+gradient_boosting,Base+AllShocks,2,"n=50, lr=0.03, d=4",0.478173,0.391661,0.257989,0.375941,0.11093,0.492194,True
+gradient_boosting,Base+AllShocks,3,"n=50, lr=0.1, d=2",0.568371,0.313484,0.399967,0.427274,0.129619,0.556337,False
+gradient_boosting,Base+AllShocks,4,"n=50, lr=0.1, d=3",0.544258,0.344061,0.384234,0.424184,0.105909,0.545511,False
+gradient_boosting,Base+AllShocks,5,"n=50, lr=0.1, d=4",0.508598,0.336339,0.403493,0.416143,0.086824,0.531356,False
+gradient_boosting,Base+AllShocks,6,"n=100, lr=0.03, d=2",0.519034,0.352791,0.341205,0.404343,0.099494,0.531862,False
+gradient_boosting,Base+AllShocks,7,"n=100, lr=0.03, d=3",0.489859,0.334563,0.322696,0.382373,0.093275,0.505718,False
+gradient_boosting,Base+AllShocks,8,"n=100, lr=0.03, d=4",0.496505,0.340691,0.306887,0.381361,0.10114,0.493909,False
+gradient_boosting,Base+AllShocks,9,"n=100, lr=0.1, d=2",0.650178,0.314325,0.448552,0.471019,0.16905,0.597959,False
+gradient_boosting,Base+AllShocks,10,"n=100, lr=0.1, d=3",0.585334,0.339052,0.408521,0.444303,0.12698,0.567798,False
+gradient_boosting,Base+AllShocks,11,"n=100, lr=0.1, d=4",0.538223,0.348011,0.423809,0.436681,0.095757,0.54666,False
