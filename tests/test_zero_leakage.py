@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -29,6 +30,7 @@ from src.utils.leakage import (
 )
 
 PROCESSED_DIR = Path(__file__).resolve().parents[1] / "data" / "processed"
+TABLES_DIR = Path(__file__).resolve().parents[1] / "outputs" / "tables"
 
 
 class TestTab5CalendarAndZeroLeakage(unittest.TestCase):
@@ -177,14 +179,124 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
             self.assertIn(req, cols)
         self.assertEqual(len(rows), EXPECTED_EXOG_WEEKS)
 
+        expected_dates = [d.isoformat() for d in generate_monday_grid(EXOG_START, STUDY_END_MONDAY)]
+        actual_dates = [r["week_start_date"] for r in rows]
+        self.assertEqual(actual_dates, expected_dates)
+
+        for r in rows:
+            flag = int(r["typhoon_luzon_ncr_flag"])
+            score = int(r["typhoon_intensity_score"])
+            active = r["active_cyclones"].strip()
+            self.assertIn(flag, (0, 1))
+            self.assertIn(score, (0, 1, 2, 3))
+            self.assertEqual(flag == 1, score > 0)
+            self.assertEqual(flag == 1, bool(active))
+
+    @unittest.skipUnless(
+        (PROCESSED_DIR / "pagasa_cyclones_2023_2026.csv").exists()
+        and (PROCESSED_DIR / "weekly_typhoon_features.csv").exists(),
+        "PAGASA cyclone datasets not yet generated",
+    )
+    def test_pagasa_cyclones_audit_schema(self) -> None:
+        cols, rows = self._read_csv(PROCESSED_DIR / "pagasa_cyclones_2023_2026.csv")
+        expected_cols = (
+            "year",
+            "cyclone_name",
+            "par_entry_date",
+            "par_exit_date",
+            "peak_category",
+            "landfall_or_impact_region",
+            "luzon_ncr_relevant",
+            "intensity_score",
+            "luzon_impact_start_date",
+            "luzon_impact_end_date",
+            "evidence_source",
+        )
+        for req in expected_cols:
+            self.assertIn(req, cols)
+        self.assertEqual(len(rows), 67)
+
+        study_end_sunday = STUDY_END_MONDAY + timedelta(days=6)
+        reagg_scores: dict[str, int] = {}
+        reagg_names: dict[str, list[str]] = {}
+        from_rice_start = 0
+
+        for r in rows:
+            entry_d = date.fromisoformat(r["par_entry_date"])
+            exit_d = date.fromisoformat(r["par_exit_date"])
+            self.assertLessEqual(entry_d, exit_d)
+            if exit_d >= RICE_START:
+                from_rice_start += 1
+            self.assertIn(r["peak_category"], ("TD", "TS", "STS", "TY", "STY"))
+            self.assertTrue(r["evidence_source"].strip())
+            rel = int(r["luzon_ncr_relevant"])
+            score = int(r["intensity_score"])
+            self.assertIn(rel, (0, 1))
+            if rel == 1:
+                self.assertIn(score, (1, 2, 3))
+                cur = date.fromisoformat(r["luzon_impact_start_date"])
+                end = date.fromisoformat(r["luzon_impact_end_date"])
+                self.assertLessEqual(cur, end)
+                while cur <= end:
+                    if EXOG_START <= cur <= study_end_sunday:
+                        wk = snap_to_w_mon(cur).isoformat()
+                        reagg_scores[wk] = max(reagg_scores.get(wk, 0), score)
+                        reagg_names.setdefault(wk, [])
+                        if r["cyclone_name"] not in reagg_names[wk]:
+                            reagg_names[wk].append(r["cyclone_name"])
+                    cur += timedelta(days=1)
+            else:
+                self.assertEqual(score, 0)
+                self.assertEqual(r["luzon_impact_start_date"], "")
+                self.assertEqual(r["luzon_impact_end_date"], "")
+
+        self.assertEqual(from_rice_start, 65)
+
+        _, weekly_rows = self._read_csv(PROCESSED_DIR / "weekly_typhoon_features.csv")
+        for wr in weekly_rows:
+            wk = wr["week_start_date"]
+            expected_score = reagg_scores.get(wk, 0)
+            expected_flag = 1 if expected_score > 0 else 0
+            expected_names = "; ".join(reagg_names.get(wk, []))
+            self.assertEqual(int(wr["typhoon_luzon_ncr_flag"]), expected_flag)
+            self.assertEqual(int(wr["typhoon_intensity_score"]), expected_score)
+            self.assertEqual(wr["active_cyclones"], expected_names)
+
     @unittest.skipUnless((PROCESSED_DIR / "import_cost_weekly.csv").exists(), "import_cost_weekly.csv not yet generated")
     def test_import_cost_schema(self) -> None:
         cols, rows = self._read_csv(PROCESSED_DIR / "import_cost_weekly.csv")
-        for req in ("week_start_date", "usd_php_weekly", "vietnam_5pct_usd_mt", "import_cost_php_kg"):
+        expected_cols = [
+            "week_start_date",
+            "usd_php_weekly",
+            "vietnam_5pct_usd_mt",
+            "wb_reference_month",
+            "import_cost_php_kg",
+        ]
+        for req in expected_cols:
             self.assertIn(req, cols)
         self.assertEqual(len(rows), EXPECTED_EXOG_WEEKS)
+
+        expected_dates = [d.isoformat() for d in generate_monday_grid(EXOG_START, STUDY_END_MONDAY)]
+        actual_dates = [r["week_start_date"] for r in rows]
+        self.assertEqual(actual_dates, expected_dates)
+
         for row in rows:
-            self.assertNotEqual(row["import_cost_php_kg"].strip(), "")
+            for col in expected_cols:
+                self.assertNotEqual(row[col].strip(), "")
+            wk = date.fromisoformat(row["week_start_date"])
+            wb_yr, wb_mo = world_bank_available_month(wk)
+            self.assertEqual(row["wb_reference_month"], f"{wb_yr:04d}-{wb_mo:02d}")
+
+            fx = float(row["usd_php_weekly"])
+            rice_usd_mt = float(row["vietnam_5pct_usd_mt"])
+            import_php_kg = float(row["import_cost_php_kg"])
+            self.assertGreaterEqual(fx, 45.0)
+            self.assertLessEqual(fx, 70.0)
+            self.assertGreaterEqual(rice_usd_mt, 200.0)
+            self.assertLessEqual(rice_usd_mt, 1000.0)
+            self.assertGreaterEqual(import_php_kg, 10.0)
+            self.assertLessEqual(import_php_kg, 70.0)
+            self.assertLess(abs(import_php_kg - (rice_usd_mt / 1000.0) * fx), 1e-3)
 
     @unittest.skipUnless(
         (PROCESSED_DIR / "master_weekly_dataset.csv").exists(),
@@ -195,6 +307,55 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
         for req in ("origin_date", "target_week_date", "delta_y_target", "is_target_imputed"):
             self.assertIn(req, cols)
         self.assertEqual(len(rows), EXPECTED_CANDIDATE_ORIGINS)
+
+    @unittest.skipUnless(
+        (TABLES_DIR / "phase2_naive_predictions.csv").exists()
+        and (TABLES_DIR / "phase2_naive_baselines.csv").exists()
+        and (TABLES_DIR / "phase2_walk_forward_config.json").exists(),
+        "Phase 2 walk-forward baseline tables not yet generated",
+    )
+    def test_phase2_walk_forward_outputs(self) -> None:
+        _, rice_rows = self._read_csv(PROCESSED_DIR / "da_rice_weekly.csv")
+        rice_by_date = {r["week_start_date"]: float(r["local_rice_php_kg"]) for r in rice_rows}
+
+        _, pred_rows = self._read_csv(TABLES_DIR / "phase2_naive_predictions.csv")
+        self.assertEqual(len(pred_rows), EXPECTED_TEST_ORIGINS)
+        expected_origins = [d.isoformat() for d in generate_monday_grid(TEST_START_ORIGIN, LAST_ORIGIN)]
+        self.assertEqual([r["origin_date"] for r in pred_rows], expected_origins)
+
+        imputed_origins = []
+        for r in pred_rows:
+            orig = date.fromisoformat(r["origin_date"])
+            last_fin = date.fromisoformat(r["last_finalized_week"])
+            seas_wk = date.fromisoformat(r["seasonal_lag_week"])
+            self.assertLess(last_fin, orig)
+            self.assertLess(seas_wk, orig)
+            self.assertEqual(float(r["naive_persistence_pred_delta"]), 0.0)
+            self.assertEqual(float(r["naive_persistence_pred_level"]), float(r["y_t_minus_1"]))
+            self.assertEqual(
+                float(r["seasonal_naive_52w_pred_level"]),
+                rice_by_date[r["seasonal_lag_week"]],
+            )
+            if int(r["is_target_imputed"]) == 1:
+                imputed_origins.append((r["origin_date"], r["target_week_date"]))
+        self.assertEqual(imputed_origins, [("2026-10-12", "2026-11-02")])
+
+        _, base_rows = self._read_csv(TABLES_DIR / "phase2_naive_baselines.csv")
+        by_model = {r["model_name"]: r for r in base_rows}
+        self.assertIn("naive_persistence", by_model)
+        self.assertIn("seasonal_naive_52w", by_model)
+        self.assertEqual(int(by_model["naive_persistence"]["n_scored"]), 59)
+        self.assertEqual(int(by_model["seasonal_naive_52w"]["n_scored"]), 59)
+        self.assertEqual(float(by_model["naive_persistence"]["pct_mae_reduction_vs_naive"]), 0.0)
+
+        cfg = json.loads((TABLES_DIR / "phase2_walk_forward_config.json").read_text(encoding="utf-8"))
+        self.assertEqual(cfg["embargo_weeks"], 4)
+        self.assertEqual(cfg["n_scored_test_origins"], 59)
+        self.assertEqual(len(cfg["random_seeds"]), 5)
+        self.assertEqual(
+            cfg["hyperparam_budget_per_family"],
+            {"arimax_fourier": 12, "random_forest": 12, "gradient_boosting": 12},
+        )
 
 
 if __name__ == "__main__":

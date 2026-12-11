@@ -1,0 +1,848 @@
+{
+  "total_par_cyclones_audited": 67,
+  "lead_in_buffer_cyclones": 2,
+  "par_cyclones_from_2023_08_21": 65,
+  "by_year_total": {
+    "2023": 7,
+    "2024": 18,
+    "2025": 23,
+    "2026": 19
+  },
+  "luzon_ncr_relevant_cyclones": 33,
+  "by_year_luzon_ncr_relevant": {
+    "2023": 4,
+    "2024": 13,
+    "2025": 10,
+    "2026": 6
+  },
+  "relevant_intensity_breakdown": {
+    "score_1_TD_TS": 10,
+    "score_2_STS_TY": 14,
+    "score_3_STY": 9
+  },
+  "weekly_grid_rows": 175,
+  "window_storm_week_counts": {
+    "exog_175_storm_weeks": 35,
+    "rice_study_171_storm_weeks": 33,
+    "train_initial_104_origins": {
+      "total_origins": 104,
+      "lag1_affected_origins": 17,
+      "lag1_to_4_affected_origins_n": 38,
+      "affected_origins": [
+        {
+          "origin_date": "2023-09-18",
+          "target_week_date": "2023-10-09",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2023-09-04): Hanna",
+            "t-3(2023-08-28): Goring; Hanna",
+            "t-4(2023-08-21): Goring"
+          ]
+        },
+        {
+          "origin_date": "2023-09-25",
+          "target_week_date": "2023-10-16",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-3(2023-09-04): Hanna",
+            "t-4(2023-08-28): Goring; Hanna"
+          ]
+        },
+        {
+          "origin_date": "2023-10-02",
+          "target_week_date": "2023-10-23",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-4(2023-09-04): Hanna"
+          ]
+        },
+        {
+          "origin_date": "2024-05-27",
+          "target_week_date": "2024-06-17",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2024-05-20): Aghon"
+          ]
+        },
+        {
+          "origin_date": "2024-06-03",
+          "target_week_date": "2024-06-24",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2024-05-27): Aghon",
+            "t-2(2024-05-20): Aghon"
+          ]
+        },
+        {
+          "origin_date": "2024-06-10",
+          "target_week_date": "2024-07-01",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-2(2024-05-27): Aghon",
+            "t-3(2024-05-20): Aghon"
+          ]
+        },
+        {
+          "origin_date": "2024-06-17",
+          "target_week_date": "2024-07-08",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-3(2024-05-27): Aghon",
+            "t-4(2024-05-20): Aghon"
+          ]
+        },
+        {
+          "origin_date": "2024-06-24",
+          "target_week_date": "2024-07-15",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-4(2024-05-27): Aghon"
+          ]
+        },
+        {
+          "origin_date": "2024-07-29",
+          "target_week_date": "2024-08-19",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2024-07-22): Carina"
+          ]
+        },
+        {
+          "origin_date": "2024-08-05",
+          "target_week_date": "2024-08-26",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2024-07-22): Carina"
+          ]
+        },
+        {
+          "origin_date": "2024-08-12",
+          "target_week_date": "2024-09-02",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-3(2024-07-22): Carina"
+          ]
+        },
+        {
+          "origin_date": "2024-08-19",
+          "target_week_date": "2024-09-09",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-4(2024-07-22): Carina"
+          ]
+        },
+        {
+          "origin_date": "2024-09-02",
+          "target_week_date": "2024-09-23",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2024-08-26): Enteng"
+          ]
+        },
+        {
+          "origin_date": "2024-09-09",
+          "target_week_date": "2024-09-30",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2024-09-02): Enteng",
+            "t-2(2024-08-26): Enteng"
+          ]
+        },
+        {
+          "origin_date": "2024-09-16",
+          "target_week_date": "2024-10-07",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2024-09-09): Ferdie",
+            "t-2(2024-09-02): Enteng",
+            "t-3(2024-08-26): Enteng"
+          ]
+        },
+        {
+          "origin_date": "2024-09-23",
+          "target_week_date": "2024-10-14",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2024-09-16): Gener; Helen; Igme",
+            "t-2(2024-09-09): Ferdie",
+            "t-3(2024-09-02): Enteng",
+            "t-4(2024-08-26): Enteng"
+          ]
+        },
+        {
+          "origin_date": "2024-09-30",
+          "target_week_date": "2024-10-21",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2024-09-23): Julian",
+            "t-2(2024-09-16): Gener; Helen; Igme",
+            "t-3(2024-09-09): Ferdie",
+            "t-4(2024-09-02): Enteng"
+          ]
+        },
+        {
+          "origin_date": "2024-10-07",
+          "target_week_date": "2024-10-28",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2024-09-30): Julian",
+            "t-2(2024-09-23): Julian",
+            "t-3(2024-09-16): Gener; Helen; Igme",
+            "t-4(2024-09-09): Ferdie"
+          ]
+        },
+        {
+          "origin_date": "2024-10-14",
+          "target_week_date": "2024-11-04",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2024-09-30): Julian",
+            "t-3(2024-09-23): Julian",
+            "t-4(2024-09-16): Gener; Helen; Igme"
+          ]
+        },
+        {
+          "origin_date": "2024-10-21",
+          "target_week_date": "2024-11-11",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-3(2024-09-30): Julian",
+            "t-4(2024-09-23): Julian"
+          ]
+        },
+        {
+          "origin_date": "2024-10-28",
+          "target_week_date": "2024-11-18",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2024-10-21): Kristine",
+            "t-4(2024-09-30): Julian"
+          ]
+        },
+        {
+          "origin_date": "2024-11-04",
+          "target_week_date": "2024-11-25",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-2(2024-10-21): Kristine"
+          ]
+        },
+        {
+          "origin_date": "2024-11-11",
+          "target_week_date": "2024-12-02",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2024-11-04): Marce",
+            "t-3(2024-10-21): Kristine"
+          ]
+        },
+        {
+          "origin_date": "2024-11-18",
+          "target_week_date": "2024-12-09",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2024-11-11): Nika; Ofel; Pepito",
+            "t-2(2024-11-04): Marce",
+            "t-4(2024-10-21): Kristine"
+          ]
+        },
+        {
+          "origin_date": "2024-11-25",
+          "target_week_date": "2024-12-16",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2024-11-18): Pepito",
+            "t-2(2024-11-11): Nika; Ofel; Pepito",
+            "t-3(2024-11-04): Marce"
+          ]
+        },
+        {
+          "origin_date": "2024-12-02",
+          "target_week_date": "2024-12-23",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2024-11-18): Pepito",
+            "t-3(2024-11-11): Nika; Ofel; Pepito",
+            "t-4(2024-11-04): Marce"
+          ]
+        },
+        {
+          "origin_date": "2024-12-09",
+          "target_week_date": "2024-12-30",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-3(2024-11-18): Pepito",
+            "t-4(2024-11-11): Nika; Ofel; Pepito"
+          ]
+        },
+        {
+          "origin_date": "2024-12-16",
+          "target_week_date": "2025-01-06",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-4(2024-11-18): Pepito"
+          ]
+        },
+        {
+          "origin_date": "2025-07-07",
+          "target_week_date": "2025-07-28",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2025-06-30): Bising"
+          ]
+        },
+        {
+          "origin_date": "2025-07-14",
+          "target_week_date": "2025-08-04",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-2(2025-06-30): Bising"
+          ]
+        },
+        {
+          "origin_date": "2025-07-21",
+          "target_week_date": "2025-08-11",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2025-07-14): Crising",
+            "t-3(2025-06-30): Bising"
+          ]
+        },
+        {
+          "origin_date": "2025-07-28",
+          "target_week_date": "2025-08-18",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2025-07-21): Emong",
+            "t-2(2025-07-14): Crising",
+            "t-4(2025-06-30): Bising"
+          ]
+        },
+        {
+          "origin_date": "2025-08-04",
+          "target_week_date": "2025-08-25",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-2(2025-07-21): Emong",
+            "t-3(2025-07-14): Crising"
+          ]
+        },
+        {
+          "origin_date": "2025-08-11",
+          "target_week_date": "2025-09-01",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-3(2025-07-21): Emong",
+            "t-4(2025-07-14): Crising"
+          ]
+        },
+        {
+          "origin_date": "2025-08-18",
+          "target_week_date": "2025-09-08",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-4(2025-07-21): Emong"
+          ]
+        },
+        {
+          "origin_date": "2025-08-25",
+          "target_week_date": "2025-09-15",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-1(2025-08-18): Isang"
+          ]
+        },
+        {
+          "origin_date": "2025-09-01",
+          "target_week_date": "2025-09-22",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-2(2025-08-18): Isang"
+          ]
+        },
+        {
+          "origin_date": "2025-09-08",
+          "target_week_date": "2025-09-29",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-3(2025-08-18): Isang"
+          ]
+        }
+      ]
+    },
+    "test_60_all_origins": {
+      "total_origins": 60,
+      "lag1_affected_origins": 13,
+      "lag1_to_4_affected_origins_n": 25,
+      "affected_origins": [
+        {
+          "origin_date": "2025-09-15",
+          "target_week_date": "2025-10-06",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-4(2025-08-18): Isang"
+          ]
+        },
+        {
+          "origin_date": "2025-09-22",
+          "target_week_date": "2025-10-13",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-09-15): Mirasol; Nando"
+          ]
+        },
+        {
+          "origin_date": "2025-09-29",
+          "target_week_date": "2025-10-20",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-09-22): Nando; Opong",
+            "t-2(2025-09-15): Mirasol; Nando"
+          ]
+        },
+        {
+          "origin_date": "2025-10-06",
+          "target_week_date": "2025-10-27",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-09-29): Paolo",
+            "t-2(2025-09-22): Nando; Opong",
+            "t-3(2025-09-15): Mirasol; Nando"
+          ]
+        },
+        {
+          "origin_date": "2025-10-13",
+          "target_week_date": "2025-11-03",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2025-09-29): Paolo",
+            "t-3(2025-09-22): Nando; Opong",
+            "t-4(2025-09-15): Mirasol; Nando"
+          ]
+        },
+        {
+          "origin_date": "2025-10-20",
+          "target_week_date": "2025-11-10",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-10-13): Ramil",
+            "t-3(2025-09-29): Paolo",
+            "t-4(2025-09-22): Nando; Opong"
+          ]
+        },
+        {
+          "origin_date": "2025-10-27",
+          "target_week_date": "2025-11-17",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-2(2025-10-13): Ramil",
+            "t-4(2025-09-29): Paolo"
+          ]
+        },
+        {
+          "origin_date": "2025-11-03",
+          "target_week_date": "2025-11-24",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-3(2025-10-13): Ramil"
+          ]
+        },
+        {
+          "origin_date": "2025-11-10",
+          "target_week_date": "2025-12-01",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-11-03): Uwan",
+            "t-4(2025-10-13): Ramil"
+          ]
+        },
+        {
+          "origin_date": "2025-11-17",
+          "target_week_date": "2025-12-08",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-11-10): Uwan",
+            "t-2(2025-11-03): Uwan"
+          ]
+        },
+        {
+          "origin_date": "2025-11-24",
+          "target_week_date": "2025-12-15",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2025-11-10): Uwan",
+            "t-3(2025-11-03): Uwan"
+          ]
+        },
+        {
+          "origin_date": "2025-12-01",
+          "target_week_date": "2025-12-22",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-3(2025-11-10): Uwan",
+            "t-4(2025-11-03): Uwan"
+          ]
+        },
+        {
+          "origin_date": "2025-12-08",
+          "target_week_date": "2025-12-29",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-4(2025-11-10): Uwan"
+          ]
+        },
+        {
+          "origin_date": "2026-07-13",
+          "target_week_date": "2026-08-03",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2026-07-06): Inday"
+          ]
+        },
+        {
+          "origin_date": "2026-07-20",
+          "target_week_date": "2026-08-10",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2026-07-06): Inday"
+          ]
+        },
+        {
+          "origin_date": "2026-07-27",
+          "target_week_date": "2026-08-17",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2026-07-20): Kiyapo",
+            "t-3(2026-07-06): Inday"
+          ]
+        },
+        {
+          "origin_date": "2026-08-03",
+          "target_week_date": "2026-08-24",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2026-07-27): Luis",
+            "t-2(2026-07-20): Kiyapo",
+            "t-4(2026-07-06): Inday"
+          ]
+        },
+        {
+          "origin_date": "2026-08-10",
+          "target_week_date": "2026-08-31",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2026-08-03): Luis; Maymay",
+            "t-2(2026-07-27): Luis",
+            "t-3(2026-07-20): Kiyapo"
+          ]
+        },
+        {
+          "origin_date": "2026-08-17",
+          "target_week_date": "2026-09-07",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-2(2026-08-03): Luis; Maymay",
+            "t-3(2026-07-27): Luis",
+            "t-4(2026-07-20): Kiyapo"
+          ]
+        },
+        {
+          "origin_date": "2026-08-24",
+          "target_week_date": "2026-09-14",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-1(2026-08-17): Neneng",
+            "t-3(2026-08-03): Luis; Maymay",
+            "t-4(2026-07-27): Luis"
+          ]
+        },
+        {
+          "origin_date": "2026-08-31",
+          "target_week_date": "2026-09-21",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-1(2026-08-24): Pilandok",
+            "t-2(2026-08-17): Neneng",
+            "t-4(2026-08-03): Luis; Maymay"
+          ]
+        },
+        {
+          "origin_date": "2026-09-07",
+          "target_week_date": "2026-09-28",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-1(2026-08-31): Pilandok",
+            "t-2(2026-08-24): Pilandok",
+            "t-3(2026-08-17): Neneng"
+          ]
+        },
+        {
+          "origin_date": "2026-09-14",
+          "target_week_date": "2026-10-05",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-2(2026-08-31): Pilandok",
+            "t-3(2026-08-24): Pilandok",
+            "t-4(2026-08-17): Neneng"
+          ]
+        },
+        {
+          "origin_date": "2026-09-21",
+          "target_week_date": "2026-10-12",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-3(2026-08-31): Pilandok",
+            "t-4(2026-08-24): Pilandok"
+          ]
+        },
+        {
+          "origin_date": "2026-09-28",
+          "target_week_date": "2026-10-19",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-4(2026-08-31): Pilandok"
+          ]
+        }
+      ]
+    },
+    "test_59_scored_non_imputed_origins": {
+      "total_origins": 59,
+      "lag1_affected_origins": 13,
+      "lag1_to_4_affected_origins_n": 25,
+      "affected_origins": [
+        {
+          "origin_date": "2025-09-15",
+          "target_week_date": "2025-10-06",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-4(2025-08-18): Isang"
+          ]
+        },
+        {
+          "origin_date": "2025-09-22",
+          "target_week_date": "2025-10-13",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-09-15): Mirasol; Nando"
+          ]
+        },
+        {
+          "origin_date": "2025-09-29",
+          "target_week_date": "2025-10-20",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-09-22): Nando; Opong",
+            "t-2(2025-09-15): Mirasol; Nando"
+          ]
+        },
+        {
+          "origin_date": "2025-10-06",
+          "target_week_date": "2025-10-27",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-09-29): Paolo",
+            "t-2(2025-09-22): Nando; Opong",
+            "t-3(2025-09-15): Mirasol; Nando"
+          ]
+        },
+        {
+          "origin_date": "2025-10-13",
+          "target_week_date": "2025-11-03",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2025-09-29): Paolo",
+            "t-3(2025-09-22): Nando; Opong",
+            "t-4(2025-09-15): Mirasol; Nando"
+          ]
+        },
+        {
+          "origin_date": "2025-10-20",
+          "target_week_date": "2025-11-10",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-10-13): Ramil",
+            "t-3(2025-09-29): Paolo",
+            "t-4(2025-09-22): Nando; Opong"
+          ]
+        },
+        {
+          "origin_date": "2025-10-27",
+          "target_week_date": "2025-11-17",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-2(2025-10-13): Ramil",
+            "t-4(2025-09-29): Paolo"
+          ]
+        },
+        {
+          "origin_date": "2025-11-03",
+          "target_week_date": "2025-11-24",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-3(2025-10-13): Ramil"
+          ]
+        },
+        {
+          "origin_date": "2025-11-10",
+          "target_week_date": "2025-12-01",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-11-03): Uwan",
+            "t-4(2025-10-13): Ramil"
+          ]
+        },
+        {
+          "origin_date": "2025-11-17",
+          "target_week_date": "2025-12-08",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2025-11-10): Uwan",
+            "t-2(2025-11-03): Uwan"
+          ]
+        },
+        {
+          "origin_date": "2025-11-24",
+          "target_week_date": "2025-12-15",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2025-11-10): Uwan",
+            "t-3(2025-11-03): Uwan"
+          ]
+        },
+        {
+          "origin_date": "2025-12-01",
+          "target_week_date": "2025-12-22",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-3(2025-11-10): Uwan",
+            "t-4(2025-11-03): Uwan"
+          ]
+        },
+        {
+          "origin_date": "2025-12-08",
+          "target_week_date": "2025-12-29",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-4(2025-11-10): Uwan"
+          ]
+        },
+        {
+          "origin_date": "2026-07-13",
+          "target_week_date": "2026-08-03",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2026-07-06): Inday"
+          ]
+        },
+        {
+          "origin_date": "2026-07-20",
+          "target_week_date": "2026-08-10",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-2(2026-07-06): Inday"
+          ]
+        },
+        {
+          "origin_date": "2026-07-27",
+          "target_week_date": "2026-08-17",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2026-07-20): Kiyapo",
+            "t-3(2026-07-06): Inday"
+          ]
+        },
+        {
+          "origin_date": "2026-08-03",
+          "target_week_date": "2026-08-24",
+          "max_lag_intensity_score": 3,
+          "lag_hits": [
+            "t-1(2026-07-27): Luis",
+            "t-2(2026-07-20): Kiyapo",
+            "t-4(2026-07-06): Inday"
+          ]
+        },
+        {
+          "origin_date": "2026-08-10",
+          "target_week_date": "2026-08-31",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-1(2026-08-03): Luis; Maymay",
+            "t-2(2026-07-27): Luis",
+            "t-3(2026-07-20): Kiyapo"
+          ]
+        },
+        {
+          "origin_date": "2026-08-17",
+          "target_week_date": "2026-09-07",
+          "max_lag_intensity_score": 2,
+          "lag_hits": [
+            "t-2(2026-08-03): Luis; Maymay",
+            "t-3(2026-07-27): Luis",
+            "t-4(2026-07-20): Kiyapo"
+          ]
+        },
+        {
+          "origin_date": "2026-08-24",
+          "target_week_date": "2026-09-14",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-1(2026-08-17): Neneng",
+            "t-3(2026-08-03): Luis; Maymay",
+            "t-4(2026-07-27): Luis"
+          ]
+        },
+        {
+          "origin_date": "2026-08-31",
+          "target_week_date": "2026-09-21",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-1(2026-08-24): Pilandok",
+            "t-2(2026-08-17): Neneng",
+            "t-4(2026-08-03): Luis; Maymay"
+          ]
+        },
+        {
+          "origin_date": "2026-09-07",
+          "target_week_date": "2026-09-28",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-1(2026-08-31): Pilandok",
+            "t-2(2026-08-24): Pilandok",
+            "t-3(2026-08-17): Neneng"
+          ]
+        },
+        {
+          "origin_date": "2026-09-14",
+          "target_week_date": "2026-10-05",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-2(2026-08-31): Pilandok",
+            "t-3(2026-08-24): Pilandok",
+            "t-4(2026-08-17): Neneng"
+          ]
+        },
+        {
+          "origin_date": "2026-09-21",
+          "target_week_date": "2026-10-12",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-3(2026-08-31): Pilandok",
+            "t-4(2026-08-24): Pilandok"
+          ]
+        },
+        {
+          "origin_date": "2026-09-28",
+          "target_week_date": "2026-10-19",
+          "max_lag_intensity_score": 1,
+          "lag_hits": [
+            "t-4(2026-08-31): Pilandok"
+          ]
+        }
+      ]
+    }
+  },
+  "sources": {
+    "pagasa_preliminary_reports": "https://bagong.pagasa.dost.gov.ph/tropical-cyclone/publications/preliminary-report",
+    "pagasa_artc_2023": "https://pubfiles.pagasa.dost.gov.ph/pagasaweb/files/tamss/weather/tcsummary/PAGASA_ARTC_2023.pdf"
+  }
+}
