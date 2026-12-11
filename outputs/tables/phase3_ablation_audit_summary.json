@@ -1,0 +1,133 @@
+{
+  "n_models_evaluated": 15,
+  "n_baselines": 2,
+  "n_tuning_configs_evaluated": 180,
+  "n_scored_test_origins": 59,
+  "mase_denominator_php_kg": 0.684804,
+  "naive_persistence_mae": 0.808136,
+  "seasonal_naive_52w_mae": 4.453729,
+  "best_price_only_base_model": {
+    "model_family": "arimax_fourier",
+    "variant": "Base",
+    "mae": 0.688257,
+    "rmse": 0.995098,
+    "pct_mae_reduction_vs_naive": 14.83398,
+    "hln_dm_p_value_vs_naive": 0.047347
+  },
+  "best_overall_model": {
+    "model_family": "arimax_fourier",
+    "variant": "Base",
+    "mae": 0.688257,
+    "rmse": 0.995098,
+    "mape": 1.460574,
+    "mase": 1.005042,
+    "pct_mae_reduction_vs_naive": 14.83398,
+    "hln_dm_p_value_vs_naive": 0.047347,
+    "pct_mae_reduction_vs_base": 0.0,
+    "hln_dm_p_value_vs_base": 1.0,
+    "best_hyperparams": "{\"order\": [0, 0, 1]}"
+  },
+  "so3_shock_variants_meeting_5pct_and_dm05": [],
+  "selected_hyperparams_per_model": {
+    "arimax_fourier__Base": {
+      "order": [
+        0,
+        0,
+        1
+      ]
+    },
+    "arimax_fourier__Base+Typhoon": {
+      "order": [
+        2,
+        0,
+        0
+      ]
+    },
+    "arimax_fourier__Base+Diesel": {
+      "order": [
+        0,
+        0,
+        1
+      ]
+    },
+    "arimax_fourier__Base+ImportCost": {
+      "order": [
+        3,
+        0,
+        0
+      ]
+    },
+    "arimax_fourier__Base+AllShocks": {
+      "order": [
+        3,
+        0,
+        1
+      ]
+    },
+    "random_forest__Base": {
+      "n_estimators": 300,
+      "max_depth": 3,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt"
+    },
+    "random_forest__Base+Typhoon": {
+      "n_estimators": 300,
+      "max_depth": 5,
+      "min_samples_leaf": 5,
+      "max_features": 0.7
+    },
+    "random_forest__Base+Diesel": {
+      "n_estimators": 300,
+      "max_depth": 3,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt"
+    },
+    "random_forest__Base+ImportCost": {
+      "n_estimators": 300,
+      "max_depth": 3,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt"
+    },
+    "random_forest__Base+AllShocks": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 2,
+      "max_features": 0.7
+    },
+    "gradient_boosting__Base": {
+      "n_estimators": 50,
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "min_samples_leaf": 5,
+      "subsample": 0.8
+    },
+    "gradient_boosting__Base+Typhoon": {
+      "n_estimators": 100,
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "min_samples_leaf": 5,
+      "subsample": 0.8
+    },
+    "gradient_boosting__Base+Diesel": {
+      "n_estimators": 50,
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "min_samples_leaf": 5,
+      "subsample": 0.8
+    },
+    "gradient_boosting__Base+ImportCost": {
+      "n_estimators": 50,
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "min_samples_leaf": 5,
+      "subsample": 0.8
+    },
+    "gradient_boosting__Base+AllShocks": {
+      "n_estimators": 50,
+      "learning_rate": 0.03,
+      "max_depth": 4,
+      "min_samples_leaf": 5,
+      "subsample": 0.8
+    }
+  }
+}
