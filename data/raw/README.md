@@ -12,7 +12,8 @@ Raw downloaded PDFs, Excel workbooks, and temporary scrapes belong in this folde
 3. **PAGASA Tropical Cyclones (Supply Disruption Shocks):**
    - https://bagong.pagasa.dost.gov.ph/tropical-cyclone/publications/preliminary-report
    - https://www.pagasa.dost.gov.ph/climate/tropical-cyclone-associated-rainfall
-4. **BSP Daily PHP/USD Reference Exchange Rate:**
-   - https://www.bsp.gov.ph/ (Statistics -> Exchange Rates -> Daily Peso per US Dollar)
+4. **Daily PHP/USD Reference Exchange Rate (BIS `WS_XRU` / BSP):**
+   - Primary automated official feed: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.PH.PHP.A (Bank for International Settlements daily PHP/USD reference series; used because `bsp.gov.ph` returns HTTP 403 Akamai WAF blocks to automated HTTP clients, with identical currency parity)
+   - Reference portal: https://www.bsp.gov.ph/ (Statistics -> Exchange Rates -> Daily Peso per US Dollar)
 5. **World Bank Commodity Markets ("Pink Sheet" Monthly Prices XLS):**
    - https://www.worldbank.org/en/research/commodity-markets
