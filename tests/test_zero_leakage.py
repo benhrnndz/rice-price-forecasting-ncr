@@ -634,6 +634,41 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
             key = (sr["model_family"], sr["variant"])
             self.assertLess(abs(weighted_mae - overall_mae[key]), 1e-4, f"Subgroup MAE mismatch for {key}")
 
+    @unittest.skipUnless(
+        (TABLES_DIR / "phase3_post_eo39_sensitivity.csv").exists()
+        and (TABLES_DIR / "phase3_post_eo39_coef_comparison.csv").exists()
+        and (TABLES_DIR / "phase3_residual_diagnostics.csv").exists()
+        and (TABLES_DIR / "phase3_top_error_weeks.csv").exists()
+        and (TABLES_DIR / "phase3_peer_audit_and_sensitivity.json").exists(),
+        "Issue #11 peer audit, post-EO 39, or residual outputs not yet generated",
+    )
+    def test_issue11_peer_audit_eo39_and_residuals(self) -> None:
+        _, eo_rows = self._read_csv(TABLES_DIR / "phase3_post_eo39_sensitivity.csv")
+        _, coef_rows = self._read_csv(TABLES_DIR / "phase3_post_eo39_coef_comparison.csv")
+        _, res_rows = self._read_csv(TABLES_DIR / "phase3_residual_diagnostics.csv")
+        _, top_rows = self._read_csv(TABLES_DIR / "phase3_top_error_weeks.csv")
+        audit_json = json.loads((TABLES_DIR / "phase3_peer_audit_and_sensitivity.json").read_text(encoding="utf-8"))
+
+        # 3 families x 2 variants (Base, Base+AllShocks) = 6 rows, 7 dropped EO 39 origins, 59 scored
+        self.assertEqual(len(eo_rows), 6)
+        for r in eo_rows:
+            self.assertEqual(int(r["n_dropped_eo39_origins"]), 7)
+            self.assertEqual(int(r["n_scored"]), 59)
+            self.assertTrue(math.isfinite(float(r["mae_post_eo39"])))
+            self.assertLess(abs((float(r["mae_post_eo39"]) - float(r["mae_full"])) - float(r["delta_mae_post_minus_full"])), 1e-4)
+
+        # 18 features in ARIMAX coefficient stability table
+        self.assertEqual(len(coef_rows), 18)
+        # 5 models in residual diagnostics, 10 rows in top error weeks
+        self.assertEqual(len(res_rows), 5)
+        self.assertEqual(len(top_rows), 10)
+        for r in res_rows:
+            self.assertEqual(int(r["n_scored"]), 59)
+            self.assertTrue(math.isfinite(float(r["mean_bias_actual_minus_pred"])))
+        # Verify peer audit JSON sign-off
+        self.assertTrue(audit_json["peer_audit"]["all_peer_audit_checks_passed"])
+        self.assertEqual(audit_json["post_eo39_sensitivity_summary"]["post_eo39_start_origin"], "2023-11-06")
+
 
 if __name__ == "__main__":
     unittest.main()
