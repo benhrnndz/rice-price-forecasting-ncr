@@ -1,0 +1,99 @@
+{
+  "total_weeks": 175,
+  "start_monday": "2023-07-24",
+  "end_monday": "2026-11-23",
+  "missing_values_count": 0,
+  "world_bank_source_page": "https://www.worldbank.org/en/research/commodity-markets",
+  "world_bank_xlsx_url": "https://www.worldbank.org/en/research/commodity-markets",
+  "world_bank_series_header": "Rice, Viet Namese 5%",
+  "world_bank_release_lag_rule": "days 1-7 -> month M-2; day 8+ -> month M-1",
+  "wb_reference_month_min": "2023-06",
+  "wb_reference_month_max": "2026-10",
+  "fx_source_used": "Bank for International Settlements (BIS) WS_XRU D.PH.PHP.A",
+  "fx_source_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.PH.PHP.A?startPeriod=2023-07-24&endPeriod=2026-11-29&format=csv",
+  "fx_transparency_note": "bsp.gov.ph returns HTTP 403 (AkamaiGHost WAF) to automated HTTP clients; using official BIS WS_XRU daily PHP/USD reference series (identical coverage and parity with ECB/Frankfurter reference rates).",
+  "daily_fx_observations_in_window": 857,
+  "min_trading_days_per_week": 3,
+  "max_trading_days_per_week": 5,
+  "fx_ffill_weeks": [],
+  "yearly_summary": {
+    "usd_php_weekly": {
+      "2023": {
+        "weeks": 23,
+        "min": 54.6426,
+        "max": 56.8981,
+        "mean": 56.1749
+      },
+      "2024": {
+        "weeks": 53,
+        "min": 55.3984,
+        "max": 58.9234,
+        "mean": 57.302
+      },
+      "2025": {
+        "weeks": 52,
+        "min": 55.5618,
+        "max": 59.1618,
+        "mean": 57.5128
+      },
+      "2026": {
+        "weeks": 47,
+        "min": 57.6518,
+        "max": 63.889,
+        "mean": 61.1317
+      }
+    },
+    "vietnam_5pct_usd_mt": {
+      "2023": {
+        "weeks": 23,
+        "min": 502.8,
+        "max": 629.4,
+        "mean": 566.3304
+      },
+      "2024": {
+        "weeks": 53,
+        "min": 509.7,
+        "max": 632.9,
+        "mean": 570.7962
+      },
+      "2025": {
+        "weeks": 52,
+        "min": 359.8,
+        "max": 509.7,
+        "mean": 393.9288
+      },
+      "2026": {
+        "weeks": 47,
+        "min": 345.8,
+        "max": 418.5,
+        "mean": 376.5745
+      }
+    },
+    "import_cost_php_kg": {
+      "2023": {
+        "weeks": 23,
+        "min": 27.7694,
+        "max": 35.0928,
+        "mean": 31.8038
+      },
+      "2024": {
+        "weeks": 53,
+        "min": 29.5491,
+        "max": 35.6468,
+        "mean": 32.6816
+      },
+      "2025": {
+        "weeks": 52,
+        "min": 20.9991,
+        "max": 29.7132,
+        "mean": 22.6641
+      },
+      "2026": {
+        "weeks": 47,
+        "min": 20.2473,
+        "max": 26.7375,
+        "mean": 23.0566
+      }
+    }
+  }
+}

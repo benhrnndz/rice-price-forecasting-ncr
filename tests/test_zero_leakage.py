@@ -180,11 +180,38 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
     @unittest.skipUnless((PROCESSED_DIR / "import_cost_weekly.csv").exists(), "import_cost_weekly.csv not yet generated")
     def test_import_cost_schema(self) -> None:
         cols, rows = self._read_csv(PROCESSED_DIR / "import_cost_weekly.csv")
-        for req in ("week_start_date", "usd_php_weekly", "vietnam_5pct_usd_mt", "import_cost_php_kg"):
+        expected_cols = [
+            "week_start_date",
+            "usd_php_weekly",
+            "vietnam_5pct_usd_mt",
+            "wb_reference_month",
+            "import_cost_php_kg",
+        ]
+        for req in expected_cols:
             self.assertIn(req, cols)
         self.assertEqual(len(rows), EXPECTED_EXOG_WEEKS)
+
+        expected_dates = [d.isoformat() for d in generate_monday_grid(EXOG_START, STUDY_END_MONDAY)]
+        actual_dates = [r["week_start_date"] for r in rows]
+        self.assertEqual(actual_dates, expected_dates)
+
         for row in rows:
-            self.assertNotEqual(row["import_cost_php_kg"].strip(), "")
+            for col in expected_cols:
+                self.assertNotEqual(row[col].strip(), "")
+            wk = date.fromisoformat(row["week_start_date"])
+            wb_yr, wb_mo = world_bank_available_month(wk)
+            self.assertEqual(row["wb_reference_month"], f"{wb_yr:04d}-{wb_mo:02d}")
+
+            fx = float(row["usd_php_weekly"])
+            rice_usd_mt = float(row["vietnam_5pct_usd_mt"])
+            import_php_kg = float(row["import_cost_php_kg"])
+            self.assertGreaterEqual(fx, 45.0)
+            self.assertLessEqual(fx, 70.0)
+            self.assertGreaterEqual(rice_usd_mt, 200.0)
+            self.assertLessEqual(rice_usd_mt, 1000.0)
+            self.assertGreaterEqual(import_php_kg, 10.0)
+            self.assertLessEqual(import_php_kg, 70.0)
+            self.assertLess(abs(import_php_kg - (rice_usd_mt / 1000.0) * fx), 1e-3)
 
     @unittest.skipUnless(
         (PROCESSED_DIR / "master_weekly_dataset.csv").exists(),
