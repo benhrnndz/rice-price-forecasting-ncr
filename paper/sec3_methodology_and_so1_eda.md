@@ -15,7 +15,9 @@ $$\Delta y_t = y_{t+3} - y_{t-1}, \qquad \hat{y}_{t+3} = y_{t-1} + \widehat{\Del
 
 To eliminate temporal look-ahead bias, the pipeline enforces two strict zero-leakage guarantees verified by automated continuous-integration tests (`tests/test_zero_leakage.py`): (1) **as-of publication cutoffs**, restricting every predictor feature at origin $t$ to finalized records from weeks $t-1$ through $t-4$ (with an explicit month $M-2$/$M-1$ publication lag for World Bank commodity quotes); and (2) an **overlapping-target training embargo** ($s \le t - 4\text{ weeks}$), ensuring that no historical training origin $s$ whose target week $s+3$ remains open at origin $t$ ever enters model training or hyperparameter tuning.
 
-*Insert Figure 1 here: CRISP-DM End-to-End Zero-Leakage Data Engineering, Walk-Forward Modeling & Evaluation Pipeline (`outputs/figures/sec3_crispdm_pipeline.png`).*
+![Figure 1: CRISP-DM End-to-End Zero-Leakage Data Engineering, Walk-Forward Modeling & Evaluation Pipeline](../outputs/figures/sec3_crispdm_pipeline.png)
+
+*Figure 1.* End-to-end CRISP-DM workflow mapping the four audited public-sector data sources, Monday-anchored (`W-MON`) as-of alignment, 18-feature master dataset, $s \le t-4$ embargoed walk-forward 5-variant ablation, HLN-DM / TreeSHAP / post-EO 39 verification, and weekly deployment governance.
 
 ---
 
@@ -117,4 +119,18 @@ Robust STL decomposition (`period = 52`, Figure 3, `outputs/figures/so1_stl_deco
 
 Joint ADF and KPSS tests (Table 3) confirm that raw retail price levels are definitively **non-stationary** (ADF fails to reject unit root at $p = 0.4575$; KPSS rejects level stationarity at $p = 0.0257$), with near-unit-root autocorrelation ($\text{ACF}_1 = 0.9797$, Figure 5, `outputs/figures/so1_acf_pacf.png`). First-differencing ($\Delta_1 y_t$, mean = −₱0.013/kg, SD = ₱0.530/kg) achieves strict stationarity (ADF $p = 0.0001$, KPSS $p > 0.10$) while preserving significant short-run momentum ($\text{ACF}_1 = 0.3716$, Ljung–Box $Q(4) = 29.77, p < 10^{-5}$), directly justifying the inclusion of `delta_y_lag1`..`delta_y_lag4` as stationary Base predictors. Finally, the direct 4-week target $\Delta_4 y_t$ exhibits high lag-1 autocorrelation ($\text{ACF}_1 = 0.9018$) due to 3-week overlapping target horizons, validating our mandatory $s \le t - 4\text{ weeks}$ training embargo and HAC-corrected HLN-DM test. Zero outliers appeared in price levels, whereas 13 extreme weekly jumps and 18 extreme 4-week swings clustered around the EO 39 ceiling shock (Sept–Nov 2023) and the Q1–Q2 2026 rally—retained intentionally so models learn genuine regime transitions rather than artificially smoothed series.
 
-*Insert Figures 2–5 here: `so1_price_trend_and_policy.png`, `so1_stl_decomposition.png`, `so1_seasonality_and_target_dist.png`, `so1_acf_pacf.png`.*
+![Figure 2: Weekly Metro Manila Local Well-Milled Rice Retail Prices and Policy Regimes](../outputs/figures/so1_price_trend_and_policy.png)
+
+*Figure 2.* Weekly Metro Manila local well-milled rice retail prices (August 21, 2023–November 23, 2026; 171 Mondays) annotated with EO No. 39, EO No. 62, and flagged imputed weeks.
+
+![Figure 3: Robust STL Decomposition of Weekly Metro Manila Local Well-Milled Rice Prices](../outputs/figures/so1_stl_decomposition.png)
+
+*Figure 3.* Robust STL decomposition (`period = 52`) isolating multi-year trend ($F_T = 0.9459$), annual harvest seasonality ($F_S = 0.7793$), and stochastic residuals ($\text{SD} = \text{₱}0.63/\text{kg}$).
+
+![Figure 4: Monthly Harvest Seasonality Profile and Price-Change Distributions](../outputs/figures/so1_seasonality_and_target_dist.png)
+
+*Figure 4.* Monthly seasonal price profile (April lean-season peak +₱1.34/kg vs. October wet-harvest trough −₱1.26/kg) alongside 1-week and 4-week price-change distributions.
+
+![Figure 5: ACF and PACF Diagnostics Across Price Transformations](../outputs/figures/so1_acf_pacf.png)
+
+*Figure 5.* Autocorrelation (ACF) and partial autocorrelation (PACF) functions across raw price levels $P(t)$, 1-week differences $\Delta_1 P(t)$, and overlapping 4-week targets $y(t+3)$.
