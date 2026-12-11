@@ -177,6 +177,89 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
             self.assertIn(req, cols)
         self.assertEqual(len(rows), EXPECTED_EXOG_WEEKS)
 
+        expected_dates = [d.isoformat() for d in generate_monday_grid(EXOG_START, STUDY_END_MONDAY)]
+        actual_dates = [r["week_start_date"] for r in rows]
+        self.assertEqual(actual_dates, expected_dates)
+
+        for r in rows:
+            flag = int(r["typhoon_luzon_ncr_flag"])
+            score = int(r["typhoon_intensity_score"])
+            active = r["active_cyclones"].strip()
+            self.assertIn(flag, (0, 1))
+            self.assertIn(score, (0, 1, 2, 3))
+            self.assertEqual(flag == 1, score > 0)
+            self.assertEqual(flag == 1, bool(active))
+
+    @unittest.skipUnless(
+        (PROCESSED_DIR / "pagasa_cyclones_2023_2026.csv").exists()
+        and (PROCESSED_DIR / "weekly_typhoon_features.csv").exists(),
+        "PAGASA cyclone datasets not yet generated",
+    )
+    def test_pagasa_cyclones_audit_schema(self) -> None:
+        cols, rows = self._read_csv(PROCESSED_DIR / "pagasa_cyclones_2023_2026.csv")
+        expected_cols = (
+            "year",
+            "cyclone_name",
+            "par_entry_date",
+            "par_exit_date",
+            "peak_category",
+            "landfall_or_impact_region",
+            "luzon_ncr_relevant",
+            "intensity_score",
+            "luzon_impact_start_date",
+            "luzon_impact_end_date",
+            "evidence_source",
+        )
+        for req in expected_cols:
+            self.assertIn(req, cols)
+        self.assertEqual(len(rows), 67)
+
+        study_end_sunday = STUDY_END_MONDAY + timedelta(days=6)
+        reagg_scores: dict[str, int] = {}
+        reagg_names: dict[str, list[str]] = {}
+        from_rice_start = 0
+
+        for r in rows:
+            entry_d = date.fromisoformat(r["par_entry_date"])
+            exit_d = date.fromisoformat(r["par_exit_date"])
+            self.assertLessEqual(entry_d, exit_d)
+            if exit_d >= RICE_START:
+                from_rice_start += 1
+            self.assertIn(r["peak_category"], ("TD", "TS", "STS", "TY", "STY"))
+            self.assertTrue(r["evidence_source"].strip())
+            rel = int(r["luzon_ncr_relevant"])
+            score = int(r["intensity_score"])
+            self.assertIn(rel, (0, 1))
+            if rel == 1:
+                self.assertIn(score, (1, 2, 3))
+                cur = date.fromisoformat(r["luzon_impact_start_date"])
+                end = date.fromisoformat(r["luzon_impact_end_date"])
+                self.assertLessEqual(cur, end)
+                while cur <= end:
+                    if EXOG_START <= cur <= study_end_sunday:
+                        wk = snap_to_w_mon(cur).isoformat()
+                        reagg_scores[wk] = max(reagg_scores.get(wk, 0), score)
+                        reagg_names.setdefault(wk, [])
+                        if r["cyclone_name"] not in reagg_names[wk]:
+                            reagg_names[wk].append(r["cyclone_name"])
+                    cur += timedelta(days=1)
+            else:
+                self.assertEqual(score, 0)
+                self.assertEqual(r["luzon_impact_start_date"], "")
+                self.assertEqual(r["luzon_impact_end_date"], "")
+
+        self.assertEqual(from_rice_start, 65)
+
+        _, weekly_rows = self._read_csv(PROCESSED_DIR / "weekly_typhoon_features.csv")
+        for wr in weekly_rows:
+            wk = wr["week_start_date"]
+            expected_score = reagg_scores.get(wk, 0)
+            expected_flag = 1 if expected_score > 0 else 0
+            expected_names = "; ".join(reagg_names.get(wk, []))
+            self.assertEqual(int(wr["typhoon_luzon_ncr_flag"]), expected_flag)
+            self.assertEqual(int(wr["typhoon_intensity_score"]), expected_score)
+            self.assertEqual(wr["active_cyclones"], expected_names)
+
     @unittest.skipUnless((PROCESSED_DIR / "import_cost_weekly.csv").exists(), "import_cost_weekly.csv not yet generated")
     def test_import_cost_schema(self) -> None:
         cols, rows = self._read_csv(PROCESSED_DIR / "import_cost_weekly.csv")
