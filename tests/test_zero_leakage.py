@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -29,6 +30,7 @@ from src.utils.leakage import (
 )
 
 PROCESSED_DIR = Path(__file__).resolve().parents[1] / "data" / "processed"
+TABLES_DIR = Path(__file__).resolve().parents[1] / "outputs" / "tables"
 
 
 class TestTab5CalendarAndZeroLeakage(unittest.TestCase):
@@ -305,6 +307,55 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
         for req in ("origin_date", "target_week_date", "delta_y_target", "is_target_imputed"):
             self.assertIn(req, cols)
         self.assertEqual(len(rows), EXPECTED_CANDIDATE_ORIGINS)
+
+    @unittest.skipUnless(
+        (TABLES_DIR / "phase2_naive_predictions.csv").exists()
+        and (TABLES_DIR / "phase2_naive_baselines.csv").exists()
+        and (TABLES_DIR / "phase2_walk_forward_config.json").exists(),
+        "Phase 2 walk-forward baseline tables not yet generated",
+    )
+    def test_phase2_walk_forward_outputs(self) -> None:
+        _, rice_rows = self._read_csv(PROCESSED_DIR / "da_rice_weekly.csv")
+        rice_by_date = {r["week_start_date"]: float(r["local_rice_php_kg"]) for r in rice_rows}
+
+        _, pred_rows = self._read_csv(TABLES_DIR / "phase2_naive_predictions.csv")
+        self.assertEqual(len(pred_rows), EXPECTED_TEST_ORIGINS)
+        expected_origins = [d.isoformat() for d in generate_monday_grid(TEST_START_ORIGIN, LAST_ORIGIN)]
+        self.assertEqual([r["origin_date"] for r in pred_rows], expected_origins)
+
+        imputed_origins = []
+        for r in pred_rows:
+            orig = date.fromisoformat(r["origin_date"])
+            last_fin = date.fromisoformat(r["last_finalized_week"])
+            seas_wk = date.fromisoformat(r["seasonal_lag_week"])
+            self.assertLess(last_fin, orig)
+            self.assertLess(seas_wk, orig)
+            self.assertEqual(float(r["naive_persistence_pred_delta"]), 0.0)
+            self.assertEqual(float(r["naive_persistence_pred_level"]), float(r["y_t_minus_1"]))
+            self.assertEqual(
+                float(r["seasonal_naive_52w_pred_level"]),
+                rice_by_date[r["seasonal_lag_week"]],
+            )
+            if int(r["is_target_imputed"]) == 1:
+                imputed_origins.append((r["origin_date"], r["target_week_date"]))
+        self.assertEqual(imputed_origins, [("2026-10-12", "2026-11-02")])
+
+        _, base_rows = self._read_csv(TABLES_DIR / "phase2_naive_baselines.csv")
+        by_model = {r["model_name"]: r for r in base_rows}
+        self.assertIn("naive_persistence", by_model)
+        self.assertIn("seasonal_naive_52w", by_model)
+        self.assertEqual(int(by_model["naive_persistence"]["n_scored"]), 59)
+        self.assertEqual(int(by_model["seasonal_naive_52w"]["n_scored"]), 59)
+        self.assertEqual(float(by_model["naive_persistence"]["pct_mae_reduction_vs_naive"]), 0.0)
+
+        cfg = json.loads((TABLES_DIR / "phase2_walk_forward_config.json").read_text(encoding="utf-8"))
+        self.assertEqual(cfg["embargo_weeks"], 4)
+        self.assertEqual(cfg["n_scored_test_origins"], 59)
+        self.assertEqual(len(cfg["random_seeds"]), 5)
+        self.assertEqual(
+            cfg["hyperparam_budget_per_family"],
+            {"arimax_fourier": 12, "random_forest": 12, "gradient_boosting": 12},
+        )
 
 
 if __name__ == "__main__":

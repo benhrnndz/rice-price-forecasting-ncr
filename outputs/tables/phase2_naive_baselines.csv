@@ -1,0 +1,3 @@
+model_name,definition,n_test_origins,n_scored,mae,rmse,mape,mase,pct_mae_reduction_vs_naive,hln_dm_stat_vs_naive,hln_dm_p_value_vs_naive,significant_alpha_05
+naive_persistence,"4-week persistence: y_hat(t+3) = y(t-1), delta_hat(t) = 0",60,59,0.808136,1.081258,1.711003,1.180098,0.0,0.0,1.0,False
+seasonal_naive_52w,52-week seasonal naive: y_hat(t+3) = y(t-49),60,59,4.453729,4.809999,9.42921,6.503656,-451.111577,-6.356032,1.0,False
