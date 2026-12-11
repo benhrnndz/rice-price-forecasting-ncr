@@ -1,0 +1,7 @@
+model_family,variant,n_dropped_eo39_origins,n_scored,mae_full,mae_post_eo39,delta_mae_post_minus_full,pct_mae_shift,rmse_full,rmse_post_eo39,pct_red_vs_naive_full,pct_red_vs_naive_post_eo39,hln_dm_p_vs_naive_full,hln_dm_p_vs_naive_post_eo39,sig_vs_naive_post_eo39
+arimax_fourier,Base,7,59,0.688257,0.797348,0.109091,15.8503,0.995098,1.056162,14.834,1.3349,0.047347,0.448756,False
+arimax_fourier,Base+AllShocks,7,59,0.782365,0.83434,0.051975,6.6434,1.030439,1.102755,3.189,-3.2426,0.395697,0.579306,False
+random_forest,Base,7,59,0.748043,0.809416,0.061373,8.2045,1.015253,1.083557,7.4359,-0.1584,0.241673,0.505978,False
+random_forest,Base+AllShocks,7,59,0.751092,0.774926,0.023834,3.1732,1.031571,1.080792,7.0586,4.1095,0.241008,0.343051,False
+gradient_boosting,Base,7,59,0.780715,0.828591,0.047876,6.1324,1.034723,1.101477,3.393,-2.5312,0.359223,0.609002,False
+gradient_boosting,Base+AllShocks,7,59,0.752616,0.796189,0.043573,5.7895,1.029487,1.093736,6.8701,1.4783,0.219715,0.435883,False

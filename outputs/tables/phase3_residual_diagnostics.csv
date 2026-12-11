@@ -1,0 +1,6 @@
+model_family,variant,n_scored,mae,rmse,mean_bias_actual_minus_pred,std_residual,median_residual,skewness,pct_underpredictions,max_underpred_php_kg,max_underpred_target_date,max_overpred_php_kg,max_overpred_target_date,ljung_box_lag4_p,ljung_box_lag8_p,shapiro_wilk_p
+naive_persistence,Baseline,59,0.808136,1.081258,0.387797,1.017987,0.26,1.0262,61.02,3.45,2026-04-06,-1.2,2025-11-03,0.0,0.0,0.001199
+arimax_fourier,Base,59,0.688257,0.995098,0.297902,0.95761,0.171112,1.1401,59.32,3.3839,2026-04-06,-1.6025,2025-11-03,0.0,0.0,0.000548
+arimax_fourier,Base+AllShocks,59,0.782365,1.030439,0.382969,0.964841,0.437788,0.2728,66.1,3.0459,2026-04-06,-1.6147,2026-05-18,0.0,1e-06,0.182464
+random_forest,Base,59,0.748043,1.015253,0.272194,0.98648,0.225941,0.8045,57.63,3.333,2026-04-06,-1.4907,2026-05-25,0.0,0.0,0.011996
+gradient_boosting,Base+AllShocks,59,0.752616,1.029487,0.242204,1.009179,0.082661,1.082,50.85,3.6759,2026-04-06,-1.4419,2026-05-18,0.0,0.0,0.001975
