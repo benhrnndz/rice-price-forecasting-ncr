@@ -544,6 +544,96 @@ class TestProcessedDatasetSchemas(unittest.TestCase):
             {"arimax_fourier": 12, "random_forest": 12, "gradient_boosting": 12},
         )
 
+    @unittest.skipUnless(
+        (TABLES_DIR / "phase3_ablation_summary.csv").exists()
+        and (TABLES_DIR / "phase3_hyperparam_tuning_all.csv").exists()
+        and (TABLES_DIR / "phase3_test_predictions.csv").exists()
+        and (TABLES_DIR / "phase3_seed_metrics.csv").exists(),
+        "Phase 3 ablation outputs not yet generated",
+    )
+    def test_phase3_ablation_outputs(self) -> None:
+        _, sum_rows = self._read_csv(TABLES_DIR / "phase3_ablation_summary.csv")
+        _, tune_rows = self._read_csv(TABLES_DIR / "phase3_hyperparam_tuning_all.csv")
+        _, pred_rows = self._read_csv(TABLES_DIR / "phase3_test_predictions.csv")
+        _, seed_rows = self._read_csv(TABLES_DIR / "phase3_seed_metrics.csv")
+
+        # 2 naive baselines + 3 families x 5 variants = 17 rows
+        self.assertEqual(len(sum_rows), 17)
+        # 3 families x 5 variants x 12 equal-budget configs = 180 rows; exactly 15 selected
+        self.assertEqual(len(tune_rows), 180)
+        selected_rows = [r for r in tune_rows if r["is_selected"] == "True"]
+        self.assertEqual(len(selected_rows), 15)
+        # 60 test origins aligned to TEST_START_ORIGIN..LAST_ORIGIN
+        self.assertEqual(len(pred_rows), EXPECTED_TEST_ORIGINS)
+        expected_origins = [d.isoformat() for d in generate_monday_grid(TEST_START_ORIGIN, LAST_ORIGIN)]
+        self.assertEqual([r["origin_date"] for r in pred_rows], expected_origins)
+        # Seed metrics: 5 ARIMAX (1 deterministic each) + 25 RF (5x5) + 25 GB (5x5) = 55 rows
+        self.assertEqual(len(seed_rows), 55)
+
+        scored_preds = [r for r in pred_rows if int(r["is_target_imputed"]) == 0]
+        self.assertEqual(len(scored_preds), 59)
+
+        # Independently recompute MAE for every single model from phase3_test_predictions.csv
+        for srow in sum_rows:
+            self.assertEqual(int(srow["n_scored"]), 59)
+            fam = srow["model_family"]
+            var = srow["variant"]
+            if fam == "naive_persistence":
+                pcol = "naive_persistence_pred_level"
+            elif fam == "seasonal_naive_52w":
+                pcol = "seasonal_naive_52w_pred_level"
+            else:
+                pcol = f"{fam}__{var.lower().replace('+', '_')}_pred_level"
+
+            recomp_mae = sum(
+                abs(float(p["y_target"]) - float(p[pcol])) for p in scored_preds
+            ) / len(scored_preds)
+            self.assertLess(abs(float(srow["mae"]) - recomp_mae), 1e-4, f"MAE mismatch for {fam}/{var}")
+            self.assertTrue(math.isfinite(float(srow["rmse"])))
+            self.assertTrue(math.isfinite(float(srow["hln_dm_p_value_vs_naive"])))
+
+    @unittest.skipUnless(
+        (TABLES_DIR / "so4_ccf_analysis.csv").exists()
+        and (TABLES_DIR / "so4_arimax_coefficients.csv").exists()
+        and (TABLES_DIR / "so4_shap_feature_importance.csv").exists()
+        and (TABLES_DIR / "so4_typhoon_subgroup_mae.csv").exists()
+        and (TABLES_DIR / "so4_hyperparam_sensitivity.csv").exists(),
+        "Phase 3 SO4 attribution outputs not yet generated",
+    )
+    def test_phase3_so4_attribution_outputs(self) -> None:
+        _, ccf_rows = self._read_csv(TABLES_DIR / "so4_ccf_analysis.csv")
+        _, coef_rows = self._read_csv(TABLES_DIR / "so4_arimax_coefficients.csv")
+        _, shap_rows = self._read_csv(TABLES_DIR / "so4_shap_feature_importance.csv")
+        _, sub_rows = self._read_csv(TABLES_DIR / "so4_typhoon_subgroup_mae.csv")
+        _, hp_rows = self._read_csv(TABLES_DIR / "so4_hyperparam_sensitivity.csv")
+        _, sum_rows = self._read_csv(TABLES_DIR / "phase3_ablation_summary.csv")
+
+        # 3 shocks x 8 weekly lags + 12 master 4w lags = 36 rows
+        self.assertEqual(len(ccf_rows), 36)
+        # 2 windows x 18 features = 36 rows
+        self.assertEqual(len(coef_rows), 36)
+        # 2 tree families x 18 features = 36 rows
+        self.assertEqual(len(shap_rows), 36)
+        # 3 families x 2 variants (Base, Base+AllShocks) x 12 configs = 72 rows
+        self.assertEqual(len(hp_rows), 72)
+
+        for fam in ("random_forest", "gradient_boosting"):
+            f_rows = [r for r in shap_rows if r["model_family"] == fam]
+            self.assertEqual(len(f_rows), 18)
+            self.assertEqual(sorted(int(r["rank"]) for r in f_rows), list(range(1, 19)))
+            pct_sum = sum(float(r["pct_total_importance"]) for r in f_rows)
+            self.assertLess(abs(pct_sum - 100.0), 0.05)
+
+        # Verify exact 25 typhoon + 34 non-typhoon = 59 weighted MAE identity across all 17 models
+        self.assertEqual(len(sub_rows), 17)
+        overall_mae = {(r["model_family"], r["variant"]): float(r["mae"]) for r in sum_rows}
+        for sr in sub_rows:
+            self.assertEqual(int(sr["n_typhoon_scored"]), 25)
+            self.assertEqual(int(sr["n_non_typhoon_scored"]), 34)
+            weighted_mae = (25 * float(sr["mae_typhoon"]) + 34 * float(sr["mae_non_typhoon"])) / 59.0
+            key = (sr["model_family"], sr["variant"])
+            self.assertLess(abs(weighted_mae - overall_mae[key]), 1e-4, f"Subgroup MAE mismatch for {key}")
+
 
 if __name__ == "__main__":
     unittest.main()
