@@ -1,0 +1,272 @@
+{
+  "ccf_significant_lags_95": [
+    {
+      "analysis_scope": "weekly_diff_rice_vs_lagged_shock",
+      "shock_group": "Typhoon",
+      "predictor": "typhoon_intensity_score_lag1",
+      "lag_weeks": 1,
+      "pearson_r": -0.204692,
+      "p_value": 0.007416
+    },
+    {
+      "analysis_scope": "weekly_diff_rice_vs_lagged_shock",
+      "shock_group": "Typhoon",
+      "predictor": "typhoon_intensity_score_lag2",
+      "lag_weeks": 2,
+      "pearson_r": -0.306021,
+      "p_value": 4.9e-05
+    },
+    {
+      "analysis_scope": "weekly_diff_rice_vs_lagged_shock",
+      "shock_group": "Typhoon",
+      "predictor": "typhoon_intensity_score_lag3",
+      "lag_weeks": 3,
+      "pearson_r": -0.21762,
+      "p_value": 0.004362
+    },
+    {
+      "analysis_scope": "weekly_diff_rice_vs_lagged_shock",
+      "shock_group": "Typhoon",
+      "predictor": "typhoon_intensity_score_lag6",
+      "lag_weeks": 6,
+      "pearson_r": -0.31134,
+      "p_value": 3.8e-05
+    },
+    {
+      "analysis_scope": "weekly_diff_rice_vs_lagged_shock",
+      "shock_group": "Typhoon",
+      "predictor": "typhoon_intensity_score_lag7",
+      "lag_weeks": 7,
+      "pearson_r": -0.218888,
+      "p_value": 0.004364
+    },
+    {
+      "analysis_scope": "weekly_diff_rice_vs_lagged_shock",
+      "shock_group": "ImportCost",
+      "predictor": "delta_import_cost_lag7",
+      "lag_weeks": 7,
+      "pearson_r": 0.172332,
+      "p_value": 0.025949
+    },
+    {
+      "analysis_scope": "target_4w_delta_vs_master_lag",
+      "shock_group": "Typhoon",
+      "predictor": "typhoon_score_lag1",
+      "lag_weeks": 1,
+      "pearson_r": -0.193101,
+      "p_value": 0.014119
+    },
+    {
+      "analysis_scope": "target_4w_delta_vs_master_lag",
+      "shock_group": "Typhoon",
+      "predictor": "typhoon_score_lag2",
+      "lag_weeks": 2,
+      "pearson_r": -0.199846,
+      "p_value": 0.011032
+    },
+    {
+      "analysis_scope": "target_4w_delta_vs_master_lag",
+      "shock_group": "Typhoon",
+      "predictor": "typhoon_score_lag3",
+      "lag_weeks": 3,
+      "pearson_r": -0.225806,
+      "p_value": 0.003975
+    },
+    {
+      "analysis_scope": "target_4w_delta_vs_master_lag",
+      "shock_group": "Typhoon",
+      "predictor": "typhoon_score_lag4",
+      "lag_weeks": 4,
+      "pearson_r": -0.20012,
+      "p_value": 0.01092
+    },
+    {
+      "analysis_scope": "target_4w_delta_vs_master_lag",
+      "shock_group": "Diesel",
+      "predictor": "delta_diesel_lag1",
+      "lag_weeks": 1,
+      "pearson_r": 0.206397,
+      "p_value": 0.008619
+    },
+    {
+      "analysis_scope": "target_4w_delta_vs_master_lag",
+      "shock_group": "Diesel",
+      "predictor": "delta_diesel_lag2",
+      "lag_weeks": 2,
+      "pearson_r": 0.180818,
+      "p_value": 0.02171
+    },
+    {
+      "analysis_scope": "target_4w_delta_vs_master_lag",
+      "shock_group": "ImportCost",
+      "predictor": "delta_import_cost_lag3",
+      "lag_weeks": 3,
+      "pearson_r": 0.168677,
+      "p_value": 0.03244
+    },
+    {
+      "analysis_scope": "target_4w_delta_vs_master_lag",
+      "shock_group": "ImportCost",
+      "predictor": "delta_import_cost_lag4",
+      "lag_weeks": 4,
+      "pearson_r": 0.172343,
+      "p_value": 0.028806
+    }
+  ],
+  "arimax_base_allshocks_order": [
+    3,
+    0,
+    1
+  ],
+  "arimax_significant_features_final_158": [
+    {
+      "feature": "delta_y_lag1",
+      "feature_group": "Base",
+      "coef_standardized": -0.401545,
+      "p_value": 0.0
+    },
+    {
+      "feature": "delta_y_lag2",
+      "feature_group": "Base",
+      "coef_standardized": -0.346753,
+      "p_value": 1.6e-05
+    },
+    {
+      "feature": "delta_y_lag4",
+      "feature_group": "Base",
+      "coef_standardized": -0.112408,
+      "p_value": 0.034689
+    }
+  ],
+  "shap_group_importance_pct": {
+    "random_forest": {
+      "Base": 69.74,
+      "Diesel": 11.54,
+      "ImportCost": 13.7,
+      "Typhoon": 5.01
+    },
+    "gradient_boosting": {
+      "Base": 68.28,
+      "Diesel": 9.45,
+      "ImportCost": 15.95,
+      "Typhoon": 6.32
+    }
+  },
+  "shap_top5_random_forest": [
+    {
+      "rank": 1,
+      "feature": "delta_y_lag1",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.187586,
+      "pct_total_importance": 20.7238
+    },
+    {
+      "rank": 2,
+      "feature": "fourier_cos_1",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.114678,
+      "pct_total_importance": 12.6691
+    },
+    {
+      "rank": 3,
+      "feature": "delta_y_lag3",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.104924,
+      "pct_total_importance": 11.5916
+    },
+    {
+      "rank": 4,
+      "feature": "delta_y_lag2",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.103324,
+      "pct_total_importance": 11.4149
+    },
+    {
+      "rank": 5,
+      "feature": "fourier_sin_1",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.066985,
+      "pct_total_importance": 7.4003
+    }
+  ],
+  "shap_top5_gradient_boosting": [
+    {
+      "rank": 1,
+      "feature": "delta_y_lag1",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.195731,
+      "pct_total_importance": 22.8108
+    },
+    {
+      "rank": 2,
+      "feature": "fourier_cos_1",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.098447,
+      "pct_total_importance": 11.4731
+    },
+    {
+      "rank": 3,
+      "feature": "fourier_sin_1",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.088521,
+      "pct_total_importance": 10.3164
+    },
+    {
+      "rank": 4,
+      "feature": "delta_y_lag3",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.08451,
+      "pct_total_importance": 9.8489
+    },
+    {
+      "rank": 5,
+      "feature": "delta_y_lag2",
+      "feature_group": "Base",
+      "mean_abs_shap": 0.075457,
+      "pct_total_importance": 8.7939
+    }
+  ],
+  "typhoon_subgroup_counts": {
+    "typhoon_affected_scored": 25,
+    "non_typhoon_scored": 34
+  },
+  "best_typhoon_subgroup_model": {
+    "model_family": "naive_persistence",
+    "variant": "Baseline",
+    "mae_typhoon": 0.5076,
+    "mae_non_typhoon": 1.029118,
+    "pct_red_vs_naive_typhoon": 0.0
+  },
+  "hyperparam_sensitivity_cv_mae_range": {
+    "arimax_fourier__Base": {
+      "min_cv_mae": 0.28,
+      "max_cv_mae": 0.8737,
+      "spread_cv_mae": 0.5937
+    },
+    "arimax_fourier__Base+AllShocks": {
+      "min_cv_mae": 0.4191,
+      "max_cv_mae": 0.9917,
+      "spread_cv_mae": 0.5725
+    },
+    "random_forest__Base": {
+      "min_cv_mae": 0.2755,
+      "max_cv_mae": 0.3029,
+      "spread_cv_mae": 0.0273
+    },
+    "random_forest__Base+AllShocks": {
+      "min_cv_mae": 0.3207,
+      "max_cv_mae": 0.3783,
+      "spread_cv_mae": 0.0576
+    },
+    "gradient_boosting__Base": {
+      "min_cv_mae": 0.2989,
+      "max_cv_mae": 0.4288,
+      "spread_cv_mae": 0.1298
+    },
+    "gradient_boosting__Base+AllShocks": {
+      "min_cv_mae": 0.3759,
+      "max_cv_mae": 0.471,
+      "spread_cv_mae": 0.0951
+    }
+  }
+}
